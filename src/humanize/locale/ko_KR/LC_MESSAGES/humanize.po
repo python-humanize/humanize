@@ -102,136 +102,116 @@ msgstr ""
 #: src/humanize/filesize.py
 #, python-format
 msgid "%d Byte"
-msgstr ""
+msgstr "%d바이트"
 
 #: src/humanize/filesize.py
 #, python-format
 msgid "%d Bytes"
-msgstr ""
+msgstr "%d바이트"
 
 #: src/humanize/number.py
-#, fuzzy
 msgctxt "0 (male)"
 msgid "th"
 msgstr "번째"
 
 #: src/humanize/number.py
-#, fuzzy
 msgctxt "1 (male)"
 msgid "st"
 msgstr "번째"
 
 #: src/humanize/number.py
-#, fuzzy
 msgctxt "2 (male)"
 msgid "nd"
 msgstr "번째"
 
 #: src/humanize/number.py
-#, fuzzy
 msgctxt "3 (male)"
 msgid "rd"
 msgstr "번째"
 
 #: src/humanize/number.py
-#, fuzzy
 msgctxt "4 (male)"
 msgid "th"
 msgstr "번째"
 
 #: src/humanize/number.py
-#, fuzzy
 msgctxt "5 (male)"
 msgid "th"
 msgstr "번째"
 
 #: src/humanize/number.py
-#, fuzzy
 msgctxt "6 (male)"
 msgid "th"
 msgstr "번째"
 
 #: src/humanize/number.py
-#, fuzzy
 msgctxt "7 (male)"
 msgid "th"
 msgstr "번째"
 
 #: src/humanize/number.py
-#, fuzzy
 msgctxt "8 (male)"
 msgid "th"
 msgstr "번째"
 
 #: src/humanize/number.py
-#, fuzzy
 msgctxt "9 (male)"
 msgid "th"
 msgstr "번째"
 
 #: src/humanize/number.py
-#, fuzzy
 msgctxt "0 (female)"
 msgid "th"
 msgstr "번째"
 
 #: src/humanize/number.py
-#, fuzzy
 msgctxt "1 (female)"
 msgid "st"
 msgstr "번째"
 
 #: src/humanize/number.py
-#, fuzzy
 msgctxt "2 (female)"
 msgid "nd"
 msgstr "번째"
 
 #: src/humanize/number.py
-#, fuzzy
 msgctxt "3 (female)"
 msgid "rd"
 msgstr "번째"
 
 #: src/humanize/number.py
-#, fuzzy
 msgctxt "4 (female)"
 msgid "th"
 msgstr "번째"
 
 #: src/humanize/number.py
-#, fuzzy
 msgctxt "5 (female)"
 msgid "th"
 msgstr "번째"
 
 #: src/humanize/number.py
-#, fuzzy
 msgctxt "6 (female)"
 msgid "th"
 msgstr "번째"
 
 #: src/humanize/number.py
-#, fuzzy
 msgctxt "7 (female)"
 msgid "th"
 msgstr "번째"
 
 #: src/humanize/number.py
-#, fuzzy
 msgctxt "8 (female)"
 msgid "th"
 msgstr "번째"
 
 #: src/humanize/number.py
-#, fuzzy
 msgctxt "9 (female)"
 msgid "th"
 msgstr "번째"
 
 #: src/humanize/number.py
 msgid "zero"
-msgstr ""
+msgstr "영"
 
 #: src/humanize/number.py
 msgid "one"
@@ -272,83 +252,74 @@ msgstr "아홉"
 #: src/humanize/number.py
 msgid "thousand"
 msgid_plural "thousand"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "천"
+msgstr[1] "천"
 
 #: src/humanize/number.py
 msgid "million"
 msgid_plural "million"
-msgstr[0] "million"
-msgstr[1] "million"
+msgstr[0] "백만"
+msgstr[1] "백만"
 
 #: src/humanize/number.py
 msgid "billion"
 msgid_plural "billion"
-msgstr[0] "milliard"
-msgstr[1] "milliard"
+msgstr[0] "십억"
+msgstr[1] "십억"
 
 #: src/humanize/number.py
-#, fuzzy
 msgid "trillion"
 msgid_plural "trillion"
-msgstr[0] "billion"
-msgstr[1] "billion"
+msgstr[0] "조"
+msgstr[1] "조"
 
 #: src/humanize/number.py
-#, fuzzy
 msgid "quadrillion"
 msgid_plural "quadrillion"
-msgstr[0] "quadrillion"
-msgstr[1] "quadrillion"
+msgstr[0] "천조"
+msgstr[1] "천조"
 
 #: src/humanize/number.py
-#, fuzzy
 msgid "quintillion"
 msgid_plural "quintillion"
-msgstr[0] "quintillion"
-msgstr[1] "quintillion"
+msgstr[0] "백경"
+msgstr[1] "백경"
 
 #: src/humanize/number.py
-#, fuzzy
 msgid "sextillion"
 msgid_plural "sextillion"
-msgstr[0] "sextillion"
-msgstr[1] "sextillion"
+msgstr[0] "십해"
+msgstr[1] "십해"
 
 #: src/humanize/number.py
-#, fuzzy
 msgid "septillion"
 msgid_plural "septillion"
-msgstr[0] "septillion"
-msgstr[1] "septillion"
+msgstr[0] "자"
+msgstr[1] "자"
 
 #: src/humanize/number.py
-#, fuzzy
 msgid "octillion"
 msgid_plural "octillion"
-msgstr[0] "octillion"
-msgstr[1] "octillion"
+msgstr[0] "천자"
+msgstr[1] "천자"
 
 #: src/humanize/number.py
-#, fuzzy
 msgid "nonillion"
 msgid_plural "nonillion"
-msgstr[0] "nonillion"
-msgstr[1] "nonillion"
+msgstr[0] "백양"
+msgstr[1] "백양"
 
 #: src/humanize/number.py
-#, fuzzy
 msgid "decillion"
 msgid_plural "decillion"
-msgstr[0] "décillion"
-msgstr[1] "décillion"
+msgstr[0] "십구"
+msgstr[1] "십구"
 
 #: src/humanize/number.py
-#, fuzzy
 msgid "googol"
 msgid_plural "googol"
-msgstr[0] "gogol"
-msgstr[1] "gogol"
+msgstr[0] "구골"
+msgstr[1] "구골"
 
 #: src/humanize/time.py
 #, python-format
@@ -481,4 +452,4 @@ msgstr "어제"
 #: src/humanize/time.py
 #, python-format
 msgid "%s and %s"
-msgstr ""
+msgstr "%s, %s"
