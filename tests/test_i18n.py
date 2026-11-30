@@ -489,6 +489,7 @@ def test_intword_unit_has_no_format_placeholder(locale: str) -> None:
     finally:
         humanize.i18n.deactivate()
 
+
 def test_spanish_numeric_separators(monkeypatch: pytest.MonkeyPatch) -> None:
     monkeypatch.setitem(
         humanize.i18n._TRANSLATIONS, "es_ES", gettext.NullTranslations()
