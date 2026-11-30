@@ -488,3 +488,14 @@ def test_intword_unit_has_no_format_placeholder(locale: str) -> None:
         pytest.skip("Generate .mo with tox -e compile-translations")
     finally:
         humanize.i18n.deactivate()
+
+def test_spanish_numeric_separators(monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setitem(
+        humanize.i18n._TRANSLATIONS, "es_ES", gettext.NullTranslations()
+    )
+    try:
+        humanize.i18n.activate("es_ES")
+        assert humanize.intcomma(1234.5) == "1.234,5"
+        assert humanize.intcomma(1_234_567.25) == "1.234.567,25"
+    finally:
+        humanize.i18n.deactivate()
