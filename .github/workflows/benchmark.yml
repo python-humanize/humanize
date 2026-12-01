@@ -23,7 +23,7 @@ jobs:
           allow-prereleases: true
 
       - name: Install uv
-        uses: astral-sh/setup-uv@v10.3.2
+        uses: astral-sh/setup-uv@v10.4.0
 
       - name: Compile translations
         run: |
@@ -33,7 +33,7 @@ jobs:
         run: pip install -e ".[tests]"
 
       - name: Run benchmarks
-        uses: CodSpeedHQ/action@v5.6.0
+        uses: CodSpeedHQ/action@v5.8.0
         with:
           mode: simulation
           run: pytest tests/test_benchmarks.py --codspeed
