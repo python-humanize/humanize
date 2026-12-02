@@ -536,6 +536,139 @@ def clamp(
     raise ValueError(msg)
 
 
+def percentage(value: NumberOrString, ndigits: int | None = None) -> str:
+    """Converts a ratio (decimal) to a percentage string.
+
+    For example, 0.75 becomes "75%", 0.5 becomes "50%". Works for any float or
+    anything that can be converted to a float. Values over 1 are supported (e.g.,
+    1.5 becomes "150%"). Large percentages use thousand separators.
+
+    Examples:
+        ```pycon
+        >>> percentage(0.75)
+        '75%'
+        >>> percentage(0.5)
+        '50%'
+        >>> percentage(0.333, 1)
+        '33.3%'
+        >>> percentage(1.5)
+        '150%'
+        >>> percentage(12345.6)
+        '1,234,560%'
+        >>> percentage(-0.25)
+        '-25%'
+        >>> percentage(0)
+        '0%'
+        >>> percentage("0.1")
+        '10%'
+        >>> percentage(None)
+        'None'
+        >>> percentage("foo")
+        'foo'
+
+        ```
+
+    Args:
+        value (float, str): Ratio to convert (0.5 = 50%).
+        ndigits (int, None): Digits of precision after the decimal point.
+            If None, preserves original precision.
+
+    Returns:
+        str: Percentage string with '%' suffix.
+    """
+    import math
+
+    try:
+        if isinstance(value, str):
+            value = float(value)
+        if not math.isfinite(value):
+            return _format_not_finite(value)
+        value = float(value)
+    except (TypeError, ValueError):
+        return str(value)
+
+    pct_value = round(value * 100, 10)
+
+    if ndigits is not None:
+        result = intcomma(round(pct_value, ndigits), ndigits)
+    elif pct_value == int(pct_value):
+        result = intcomma(int(pct_value))
+    else:
+        result = intcomma(pct_value)
+
+    return f"{result}%"
+
+
+def ratio(
+    numerator: NumberOrString,
+    denominator: NumberOrString,
+    ndigits: int = 2,
+) -> str:
+    """Formats a ratio of two numbers as a fraction string.
+
+    For example, (3, 4) becomes "3/4", (1000, 2000) becomes "1,000/2,000".
+    Large numbers use thousand separators. Floats are rounded to the specified
+    precision.
+
+    Examples:
+        ```pycon
+        >>> ratio(3, 4)
+        '3/4'
+        >>> ratio(1, 2)
+        '1/2'
+        >>> ratio(1000, 2000)
+        '1,000/2,000'
+        >>> ratio(1.555, 3, 1)
+        '1.6/3'
+        >>> ratio(0, 10)
+        '0/10'
+        >>> ratio("3", "4")
+        '3/4'
+        >>> ratio(None, 5)
+        'None'
+
+        ```
+
+    Args:
+        numerator (float, str): The numerator of the ratio.
+        denominator (float, str): The denominator of the ratio.
+        ndigits (int): Digits of precision for rounding floats. Defaults to 2.
+
+    Returns:
+        str: Ratio string in the form "numerator/denominator".
+
+    Raises:
+        ValueError: If denominator is zero.
+    """
+    import math
+
+    try:
+        num = float(numerator)
+    except (TypeError, ValueError):
+        return str(numerator)
+
+    try:
+        denom = float(denominator)
+    except (TypeError, ValueError):
+        return str(denominator)
+
+    if not math.isfinite(num):
+        return _format_not_finite(num)
+    if not math.isfinite(denom):
+        return _format_not_finite(denom)
+
+    if denom == 0:
+        msg = "division by zero"
+        raise ValueError(msg)
+
+    def format_number(val: float) -> str:
+        if val == int(val):
+            return intcomma(int(val))
+        return intcomma(round(val, ndigits), ndigits)
+
+    return f"{format_number(num)}/{format_number(denom)}"
+
+
 def metric(value: float, unit: str = "", precision: int = 3) -> str:
     """Return a value with a metric SI unit-prefix appended.
 

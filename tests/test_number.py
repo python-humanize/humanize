@@ -377,3 +377,104 @@ def test_clamp(test_args: list[typing.Any], expected: str) -> None:
 )
 def test_metric(test_args: list[typing.Any], expected: str) -> None:
     assert humanize.metric(*test_args) == expected
+
+
+@pytest.mark.parametrize(
+    "test_args, expected",
+    [
+        # Basic cases
+        ([0.75], "75%"),
+        ([0.5], "50%"),
+        ([0.25], "25%"),
+        ([0], "0%"),
+        ([1], "100%"),
+        # Over 100%
+        ([1.5], "150%"),
+        ([2], "200%"),
+        # Negative
+        ([-0.25], "-25%"),
+        ([-1], "-100%"),
+        # Precision
+        ([0.333, 1], "33.3%"),
+        ([0.3333, 2], "33.33%"),
+        ([0.33333, 0], "33%"),
+        # Large percentages (uses intcomma)
+        ([12345.6], "1,234,560%"),
+        ([100], "10,000%"),
+        # Small values
+        ([0.001], "0.1%"),
+        ([0.0001], "0.01%"),
+        ([0.001, 0], "0%"),
+        # String input
+        (["0.5"], "50%"),
+        (["0.1"], "10%"),
+        # Edge cases
+        ([None], "None"),
+        (["foo"], "foo"),
+        ([math.nan], "NaN"),
+        ([math.inf], "+Inf"),
+        ([-math.inf], "-Inf"),
+        # Near 100%
+        ([0.999], "99.9%"),
+        ([0.9999, 2], "99.99%"),
+        # Floating point precision
+        ([0.29], "29%"),
+        ([1.1], "110%"),
+        ([0.1 + 0.2], "30%"),
+    ],
+)
+def test_percentage(test_args: list[typing.Any], expected: str) -> None:
+    assert humanize.percentage(*test_args) == expected
+
+
+@pytest.mark.parametrize(
+    "test_args, expected",
+    [
+        # Basic cases
+        ([3, 4], "3/4"),
+        ([1, 2], "1/2"),
+        ([0, 10], "0/10"),
+        ([10, 10], "10/10"),
+        # Over 100%
+        ([15, 10], "15/10"),
+        # Large numbers (uses intcomma)
+        ([1000, 2000], "1,000/2,000"),
+        ([1_000_000, 2_000_000], "1,000,000/2,000,000"),
+        # Floats with rounding
+        ([1.555, 3, 1], "1.6/3"),
+        ([1.5, 3], "1.50/3"),  # ndigits=2 by default
+        ([1.555, 3.777, 2], "1.55/3.78"),  # 1.555 rounds to 1.55 with banker's rounding
+        # Negative values
+        ([-5, 10], "-5/10"),
+        ([5, -10], "5/-10"),
+        ([-5, -10], "-5/-10"),
+        # String input
+        (["3", "4"], "3/4"),
+        (["1.5", "3"], "1.50/3"),  # ndigits=2 by default
+        # Edge cases
+        ([None, 5], "None"),
+        ([5, None], "None"),
+        (["foo", 5], "foo"),
+        ([5, "bar"], "bar"),
+        ([math.nan, 5], "NaN"),
+        ([5, math.nan], "NaN"),
+        ([math.inf, 5], "+Inf"),
+        ([5, math.inf], "+Inf"),
+        ([-math.inf, 5], "-Inf"),
+        # Integers stay as integers
+        ([3.0, 4.0], "3/4"),
+        ([1.0, 2.0], "1/2"),
+    ],
+)
+def test_ratio(test_args: list[typing.Any], expected: str) -> None:
+    assert humanize.ratio(*test_args) == expected
+
+
+def test_ratio_division_by_zero() -> None:
+    with pytest.raises(ValueError, match="division by zero"):
+        humanize.ratio(1, 0)
+
+
+def test_ratio_both_zero() -> None:
+    with pytest.raises(ValueError, match="division by zero"):
+        humanize.ratio(0, 0)
