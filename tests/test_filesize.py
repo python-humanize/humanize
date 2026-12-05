@@ -8,6 +8,23 @@ import humanize
 
 
 @pytest.mark.parametrize(
+    "value, binary, gnu, fmt, expected",
+    [
+        (3000, False, False, "~%.1f", "~3.0 kB"),
+        (-3000, False, False, "~%.1f", "~-3.0 kB"),
+        (3000000, False, False, "%.1f (approx)", "3.0 (approx) MB"),
+        (3072, True, False, "~%.2f", "~3.00 KiB"),
+        (3072, False, True, "~%.2f", "~3.00K"),
+        (3000, False, False, "%.1f%%", "3.0% kB"),
+    ],
+)
+def test_custom_format_with_literal_text(
+    value: int, binary: bool, gnu: bool, fmt: str, expected: str
+) -> None:
+    assert humanize.naturalsize(value, binary=binary, gnu=gnu, format=fmt) == expected
+
+
+@pytest.mark.parametrize(
     "test_args, expected",
     [
         ([300], "300 Bytes"),
