@@ -1,0 +1,451 @@
+# Hindi (hi_IN) translations for the humanize package.
+# This file is distributed under the same license as the humanize package.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: humanize\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-09 05:13+0530\n"
+"PO-Revision-Date: 2026-12-09 05:30+0530\n"
+"Last-Translator: Shubham Raj\n"
+"Language-Team: Hindi\n"
+"Language: hi_IN\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+#: src/humanize/filesize.py
+msgid "kB"
+msgstr ""
+
+#: src/humanize/filesize.py
+msgid "MB"
+msgstr ""
+
+#: src/humanize/filesize.py
+msgid "GB"
+msgstr ""
+
+#: src/humanize/filesize.py
+msgid "TB"
+msgstr ""
+
+#: src/humanize/filesize.py
+msgid "PB"
+msgstr ""
+
+#: src/humanize/filesize.py
+msgid "EB"
+msgstr ""
+
+#: src/humanize/filesize.py
+msgid "ZB"
+msgstr ""
+
+#: src/humanize/filesize.py
+msgid "YB"
+msgstr ""
+
+#: src/humanize/filesize.py
+msgid "RB"
+msgstr ""
+
+#: src/humanize/filesize.py
+msgid "QB"
+msgstr ""
+
+#: src/humanize/filesize.py
+msgid "KiB"
+msgstr ""
+
+#: src/humanize/filesize.py
+msgid "MiB"
+msgstr ""
+
+#: src/humanize/filesize.py
+msgid "GiB"
+msgstr ""
+
+#: src/humanize/filesize.py
+msgid "TiB"
+msgstr ""
+
+#: src/humanize/filesize.py
+msgid "PiB"
+msgstr ""
+
+#: src/humanize/filesize.py
+msgid "EiB"
+msgstr ""
+
+#: src/humanize/filesize.py
+msgid "ZiB"
+msgstr ""
+
+#: src/humanize/filesize.py
+msgid "YiB"
+msgstr ""
+
+#: src/humanize/filesize.py
+msgid "RiB"
+msgstr ""
+
+#: src/humanize/filesize.py
+msgid "QiB"
+msgstr ""
+
+#: src/humanize/filesize.py
+#, python-format
+msgid "%d Byte"
+msgstr "%d बाइट"
+
+#: src/humanize/filesize.py
+#, python-format
+msgid "%d Bytes"
+msgstr "%d बाइट"
+
+#: src/humanize/number.py
+msgctxt "0 (male)"
+msgid "th"
+msgstr ""
+
+#: src/humanize/number.py
+msgctxt "1 (male)"
+msgid "st"
+msgstr ""
+
+#: src/humanize/number.py
+msgctxt "2 (male)"
+msgid "nd"
+msgstr ""
+
+#: src/humanize/number.py
+msgctxt "3 (male)"
+msgid "rd"
+msgstr ""
+
+#: src/humanize/number.py
+msgctxt "4 (male)"
+msgid "th"
+msgstr ""
+
+#: src/humanize/number.py
+msgctxt "5 (male)"
+msgid "th"
+msgstr ""
+
+#: src/humanize/number.py
+msgctxt "6 (male)"
+msgid "th"
+msgstr ""
+
+#: src/humanize/number.py
+msgctxt "7 (male)"
+msgid "th"
+msgstr ""
+
+#: src/humanize/number.py
+msgctxt "8 (male)"
+msgid "th"
+msgstr ""
+
+#: src/humanize/number.py
+msgctxt "9 (male)"
+msgid "th"
+msgstr ""
+
+#: src/humanize/number.py
+msgctxt "0 (female)"
+msgid "th"
+msgstr ""
+
+#: src/humanize/number.py
+msgctxt "1 (female)"
+msgid "st"
+msgstr ""
+
+#: src/humanize/number.py
+msgctxt "2 (female)"
+msgid "nd"
+msgstr ""
+
+#: src/humanize/number.py
+msgctxt "3 (female)"
+msgid "rd"
+msgstr ""
+
+#: src/humanize/number.py
+msgctxt "4 (female)"
+msgid "th"
+msgstr ""
+
+#: src/humanize/number.py
+msgctxt "5 (female)"
+msgid "th"
+msgstr ""
+
+#: src/humanize/number.py
+msgctxt "6 (female)"
+msgid "th"
+msgstr ""
+
+#: src/humanize/number.py
+msgctxt "7 (female)"
+msgid "th"
+msgstr ""
+
+#: src/humanize/number.py
+msgctxt "8 (female)"
+msgid "th"
+msgstr ""
+
+#: src/humanize/number.py
+msgctxt "9 (female)"
+msgid "th"
+msgstr ""
+
+#: src/humanize/number.py
+msgid "zero"
+msgstr "शून्य"
+
+#: src/humanize/number.py
+msgid "one"
+msgstr "एक"
+
+#: src/humanize/number.py
+msgid "two"
+msgstr "दो"
+
+#: src/humanize/number.py
+msgid "three"
+msgstr "तीन"
+
+#: src/humanize/number.py
+msgid "four"
+msgstr "चार"
+
+#: src/humanize/number.py
+msgid "five"
+msgstr "पाँच"
+
+#: src/humanize/number.py
+msgid "six"
+msgstr "छह"
+
+#: src/humanize/number.py
+msgid "seven"
+msgstr "सात"
+
+#: src/humanize/number.py
+msgid "eight"
+msgstr "आठ"
+
+#: src/humanize/number.py
+msgid "nine"
+msgstr "नौ"
+
+#: src/humanize/number.py
+msgid "thousand"
+msgid_plural "thousand"
+msgstr[0] "हज़ार"
+msgstr[1] "हज़ार"
+
+#: src/humanize/number.py
+msgid "million"
+msgid_plural "million"
+msgstr[0] "मिलियन"
+msgstr[1] "मिलियन"
+
+#: src/humanize/number.py
+msgid "billion"
+msgid_plural "billion"
+msgstr[0] "बिलियन"
+msgstr[1] "बिलियन"
+
+#: src/humanize/number.py
+msgid "trillion"
+msgid_plural "trillion"
+msgstr[0] "ट्रिलियन"
+msgstr[1] "ट्रिलियन"
+
+#: src/humanize/number.py
+msgid "quadrillion"
+msgid_plural "quadrillion"
+msgstr[0] "क्वाड्रिलियन"
+msgstr[1] "क्वाड्रिलियन"
+
+#: src/humanize/number.py
+msgid "quintillion"
+msgid_plural "quintillion"
+msgstr[0] "क्विंटिलियन"
+msgstr[1] "क्विंटिलियन"
+
+#: src/humanize/number.py
+msgid "sextillion"
+msgid_plural "sextillion"
+msgstr[0] "सेक्स्टिलियन"
+msgstr[1] "सेक्स्टिलियन"
+
+#: src/humanize/number.py
+msgid "septillion"
+msgid_plural "septillion"
+msgstr[0] "सेप्टिलियन"
+msgstr[1] "सेप्टिलियन"
+
+#: src/humanize/number.py
+msgid "octillion"
+msgid_plural "octillion"
+msgstr[0] "ऑक्टिलियन"
+msgstr[1] "ऑक्टिलियन"
+
+#: src/humanize/number.py
+msgid "nonillion"
+msgid_plural "nonillion"
+msgstr[0] "नॉनिलियन"
+msgstr[1] "नॉनिलियन"
+
+#: src/humanize/number.py
+msgid "decillion"
+msgid_plural "decillion"
+msgstr[0] "डेसिलियन"
+msgstr[1] "डेसिलियन"
+
+#: src/humanize/number.py
+msgid "googol"
+msgid_plural "googol"
+msgstr[0] "गूगोल"
+msgstr[1] "गूगोल"
+
+#: src/humanize/time.py
+#, python-format
+msgid "%d microsecond"
+msgid_plural "%d microseconds"
+msgstr[0] "%d माइक्रोसेकंड"
+msgstr[1] "%d माइक्रोसेकंड"
+
+#: src/humanize/time.py
+#, python-format
+msgid "%d millisecond"
+msgid_plural "%d milliseconds"
+msgstr[0] "%d मिलीसेकंड"
+msgstr[1] "%d मिलीसेकंड"
+
+#: src/humanize/time.py
+msgid "a moment"
+msgstr "एक पल"
+
+#: src/humanize/time.py
+msgid "a second"
+msgstr "एक सेकंड"
+
+#: src/humanize/time.py
+#, python-format
+msgid "%d second"
+msgid_plural "%d seconds"
+msgstr[0] "%d सेकंड"
+msgstr[1] "%d सेकंड"
+
+#: src/humanize/time.py
+msgid "a minute"
+msgstr "एक मिनट"
+
+#: src/humanize/time.py
+msgid "an hour"
+msgstr "एक घंटा"
+
+#: src/humanize/time.py
+#, python-format
+msgid "%d minute"
+msgid_plural "%d minutes"
+msgstr[0] "%d मिनट"
+msgstr[1] "%d मिनट"
+
+#: src/humanize/time.py
+msgid "a day"
+msgstr "एक दिन"
+
+#: src/humanize/time.py
+#, python-format
+msgid "%d hour"
+msgid_plural "%d hours"
+msgstr[0] "%d घंटा"
+msgstr[1] "%d घंटे"
+
+#: src/humanize/time.py
+#, python-format
+msgid "%d day"
+msgid_plural "%d days"
+msgstr[0] "%d दिन"
+msgstr[1] "%d दिन"
+
+#: src/humanize/time.py
+msgid "a month"
+msgstr "एक महीना"
+
+#: src/humanize/time.py
+msgid "a year"
+msgstr "एक साल"
+
+#: src/humanize/time.py
+#, python-format
+msgid "%d month"
+msgid_plural "%d months"
+msgstr[0] "%d महीना"
+msgstr[1] "%d महीने"
+
+#: src/humanize/time.py
+#, python-format
+msgid "1 year, %d day"
+msgid_plural "1 year, %d days"
+msgstr[0] "1 साल, %d दिन"
+msgstr[1] "1 साल, %d दिन"
+
+#: src/humanize/time.py
+msgid "1 year, 1 month"
+msgstr "1 साल, 1 महीना"
+
+#: src/humanize/time.py
+#, python-format
+msgid "%d year"
+msgid_plural "%d years"
+msgstr[0] "%d साल"
+msgstr[1] "%d साल"
+
+#: src/humanize/time.py
+#, python-format
+msgid "1 year, %d month"
+msgid_plural "1 year, %d months"
+msgstr[0] "1 साल, %d महीना"
+msgstr[1] "1 साल, %d महीने"
+
+#: src/humanize/time.py
+#, python-format
+msgid "%s from now"
+msgstr "%s बाद"
+
+#: src/humanize/time.py
+#, python-format
+msgid "%s ago"
+msgstr "%s पहले"
+
+#: src/humanize/time.py
+msgid "now"
+msgstr "अभी"
+
+#: src/humanize/time.py
+msgid "today"
+msgstr "आज"
+
+#: src/humanize/time.py
+msgid "tomorrow"
+msgstr "आने वाला कल"
+
+#: src/humanize/time.py
+msgid "yesterday"
+msgstr "बीता हुआ कल"
+
+#: src/humanize/time.py
+#, python-format
+msgid "%s and %s"
+msgstr "%s और %s"
