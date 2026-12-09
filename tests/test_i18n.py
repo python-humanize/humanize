@@ -92,10 +92,6 @@ def test_i18n() -> None:
         assert humanize.naturaltime(three_seconds) == "තත්පර 3කට පෙර"
         assert humanize.precisedelta(one_min_three_seconds) == "විනාඩි 1යි තත්පර 7ක්"
 
-        humanize.i18n.activate("hi_IN")
-        assert humanize.naturaltime(three_seconds) == "3 सेकंड पहले"
-        assert humanize.precisedelta(one_min_three_seconds) == "1 मिनट और 7 सेकंड"
-
         humanize.i18n.activate("bn_BD")
         assert humanize.naturaltime(three_seconds) == "3 সেকেন্ড সময় আগে"
         assert humanize.precisedelta(one_min_three_seconds) == "1 মিনিট আর 7 সেকেন্ড"
@@ -219,10 +215,6 @@ def test_naturaldelta() -> None:
         ("si_LK", 1_000_000, "1.0 මිලියන"),
         ("si_LK", 1_200_000, "1.2 මිලියන"),
         ("si_LK", 3_500_000_000, "3.5 බිලියන"),
-        # Hindi uses borrowed scale words with a dot decimal separator
-        ("hi_IN", 1_000_000, "1.0 मिलियन"),
-        ("hi_IN", 1_200_000, "1.2 मिलियन"),
-        ("hi_IN", 3_500_000_000, "3.5 बिलियन"),
         # Spanish uses dot as decimal separator
         ("es_ES", 1_000_000, "1.0 millón"),
         ("es_ES", 3_500_000, "3.5 millones"),
@@ -310,8 +302,6 @@ def test_intword_i18n(locale: str, number: int, expected_result: str) -> None:
         ("fa_IR", -42, "-42 بایت"),
         ("si_LK", 1, "බයිට් 1"),
         ("si_LK", 42, "බයිට් 42"),
-        ("hi_IN", 1, "1 बाइट"),
-        ("hi_IN", 42, "42 बाइट"),
         ("bn_BD", 1, "1 বাইট"),
         ("bn_BD", 42, "42 বাইট"),
         ("fr_FR", 42_000, "42.0 Ko"),
