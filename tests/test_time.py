@@ -144,6 +144,9 @@ def test_naturaldelta(test_input: float | dt.timedelta, expected: str) -> None:
 
 
 @pytest.mark.parametrize(
+    "func", [humanize.naturaldelta, humanize.naturaltime, humanize.precisedelta]
+)
+@pytest.mark.parametrize(
     "value, expected",
     [
         (float("nan"), "nan"),
@@ -151,15 +154,23 @@ def test_naturaldelta(test_input: float | dt.timedelta, expected: str) -> None:
         (float("-inf"), "-inf"),
     ],
 )
-def test_naturaldelta_non_finite(value: float, expected: str) -> None:
+def test_time_non_finite(
+    func: typing.Callable[[float], str], value: float, expected: str
+) -> None:
     """Non-finite floats are returned unchanged instead of raising."""
-    assert humanize.naturaldelta(value) == expected
+    assert func(value) == expected
 
 
-def test_naturaldelta_too_large_value_raises() -> None:
+@pytest.mark.parametrize(
+    "func", [humanize.naturaldelta, humanize.naturaltime, humanize.precisedelta]
+)
+@pytest.mark.parametrize("value", [1e30, -1e30])
+def test_time_too_large_value_raises(
+    func: typing.Callable[[float], str], value: float
+) -> None:
     """A too-large *finite* value still raises OverflowError (unlike inf)."""
     with pytest.raises(OverflowError):
-        humanize.naturaldelta(1e30)
+        func(value)
 
 
 @freeze_time(FROZEN_DATE)

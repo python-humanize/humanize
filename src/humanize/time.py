@@ -88,6 +88,12 @@ def _date_and_delta(
             date = now - delta
         except (ValueError, TypeError):
             return None, value
+        except OverflowError:
+            import math
+
+            if not math.isfinite(value):
+                return None, value
+            raise
     return date, _abs_timedelta(delta)
 
 
@@ -284,6 +290,10 @@ def naturaltime(
 
     Returns:
         str: A natural representation of the input in a resolution that makes sense.
+            Non-finite numbers are returned as strings.
+
+    Raises:
+        OverflowError: If a finite `value` is too large to represent.
     """
     import datetime as dt
 
@@ -544,6 +554,11 @@ def precisedelta(
     '0 minutes'
 
     ```
+
+    Non-finite numbers are returned as strings.
+
+    Raises:
+        OverflowError: If a finite `value` is too large to represent.
     """
     date, delta = _date_and_delta(value, precise=True)
     if date is None:
