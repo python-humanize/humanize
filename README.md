@@ -26,6 +26,7 @@ size or throughput. It is localized to:
 - German
 - Greek
 - Hebrew
+- Hindi
 - Indonesian
 - Italian
 - Japanese
