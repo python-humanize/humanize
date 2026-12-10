@@ -321,6 +321,31 @@ def test_naturalsize_i18n(locale: str, value: float, expected_result: str) -> No
         humanize.i18n.deactivate()
 
 
+@pytest.mark.parametrize(
+    "locale, value, kwargs, expected_result",
+    [
+        ("en_US", 3661.5, {}, "1 hour, 1 minute and 1.50 seconds"),
+        ("de_DE", 3661.5, {}, "1 Stunde, 1 Minute und 1,50 Sekunden"),
+        ("fr_FR", 3661.5, {}, "1 heure, 1 minute et 1,50 secondes"),
+        ("de_DE", 1.5, {}, "1,50 Sekunden"),
+        ("de_DE", 3661.5, {"format": "%0.1f"}, "1 Stunde, 1 Minute und 1,5 Sekunden"),
+        ("de_DE", 90, {}, "1 Minute und 30 Sekunden"),
+        ("es_ES", 3661.5, {}, "1 hora, 1 minuto y 1.50 segundos"),
+    ],
+)
+def test_precisedelta_i18n_decimal_separator(
+    locale: str, value: float, kwargs: dict[str, str], expected_result: str
+) -> None:
+    try:
+        humanize.i18n.activate(locale)
+    except FileNotFoundError:
+        pytest.skip("Generate .mo with tox -e compile-translations")
+    else:
+        assert humanize.precisedelta(value, **kwargs) == expected_result
+    finally:
+        humanize.i18n.deactivate()
+
+
 def test_naturalsize_i18n_binary() -> None:
     try:
         humanize.i18n.activate("fr_FR")
