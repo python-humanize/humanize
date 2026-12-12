@@ -49,7 +49,7 @@ class Unit(Enum):
 def _now() -> dt.datetime:
     import datetime as dt
 
-    return dt.datetime.now()  # noqa: DTZ005  # naive local time is intentional
+    return dt.datetime.now()  # naive local time is intentional
 
 
 def _abs_timedelta(delta: dt.timedelta) -> dt.timedelta:
@@ -61,10 +61,7 @@ def _abs_timedelta(delta: dt.timedelta) -> dt.timedelta:
     Returns:
         datetime.timedelta: Absolute timedelta.
     """
-    if delta.days < 0:
-        now = _now()
-        return now - (now + delta)
-    return delta
+    return abs(delta)
 
 
 def _date_and_delta(
@@ -321,7 +318,7 @@ def _convert_aware_datetime(
     import datetime as dt
 
     if isinstance(value, dt.datetime) and value.tzinfo is not None:
-        value = dt.datetime.fromtimestamp(value.timestamp())  # noqa: DTZ006
+        value = dt.datetime.fromtimestamp(value.timestamp())
     return value
 
 
@@ -341,7 +338,7 @@ def naturalday(value: dt.date | dt.datetime, format: str = "%b %d") -> str:
         if isinstance(value, dt.datetime) and value.tzinfo is not None:
             today = dt.datetime.now(value.tzinfo).date()
         else:
-            today = dt.date.today()  # noqa: DTZ011
+            today = dt.date.today()
         value = dt.date(value.year, value.month, value.day)
     except AttributeError:
         # Passed value wasn't date-ish
@@ -372,7 +369,7 @@ def naturaldate(value: dt.date | dt.datetime) -> str:
         if isinstance(value, dt.datetime) and value.tzinfo is not None:
             today = dt.datetime.now(value.tzinfo).date()
         else:
-            today = dt.date.today()  # noqa: DTZ011
+            today = dt.date.today()
         value = dt.date(value.year, value.month, value.day)
     except AttributeError:
         # Passed value wasn't date-ish

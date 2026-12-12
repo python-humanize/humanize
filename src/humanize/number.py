@@ -15,6 +15,7 @@ from .i18n import _pgettext_noop as PS_
 
 TYPE_CHECKING = False
 if TYPE_CHECKING:
+    from collections.abc import Callable
     from typing import TypeAlias
 
     # This type can be better defined by typing.SupportsFloat
@@ -458,13 +459,13 @@ def scientific(value: NumberOrString, precision: int = 2) -> str:
 
 
 def clamp(
-    value: float,
-    format: str = "{:}",
+    value: float | None,
+    format: str | Callable[[float], str] = "{:}",
     floor: float | None = None,
     ceil: float | None = None,
     floor_token: str = "<",
     ceil_token: str = ">",
-) -> str:
+) -> str | None:
     """Returns number with the specified format, clamped between floor and ceil.
 
     If the number is larger than ceil or smaller than floor, then the respective limit
@@ -488,7 +489,7 @@ def clamp(
         ```
 
     Args:
-        value (int, float): Input number.
+        value (int, float, None): Input number, or `None` to return `None`.
         format (str OR callable): Can either be a formatting string, or a callable
             function that receives value and returns a string.
         floor (int, float): Smallest value before clamping.
@@ -499,7 +500,8 @@ def clamp(
             to output.
 
     Returns:
-        str: Formatted number. The output is clamped between the indicated floor and
+        str | None: Formatted number, or `None` when `value` is `None`.
+            The output is clamped between the indicated floor and
             ceil. If the number is larger than ceil or smaller than floor, the output
             will be prepended with a token indicating as such.
 
@@ -550,11 +552,20 @@ def metric(value: float, unit: str = "", precision: int = 3) -> str:
 
         ```
 
-    The unit prefix is always chosen so that non-significant zero digits are required.
-    i.e. `123,000` will become `123k` instead of `0.123M` and `1,230,000` will become
-    `1.23M` instead of `1230K`. For numbers that are either too huge or too tiny to
-    represent without resorting to either leading or trailing zeroes, it falls back to
-    `scientific()`.
+    The unit prefix keeps the scaled value compact, avoiding unnecessary leading or
+    trailing zeroes. For example, `123_000` uses kilo (`k`) rather than `0.123 M`,
+    and `1_230_000` uses mega (`M`) rather than `1230 k`:
+
+    ```pycon
+    >>> metric(123_000)
+    '123 k'
+    >>> metric(1_230_000)
+    '1.23 M'
+
+    ```
+
+    For numbers that are either too huge or too tiny to represent without resorting
+    to either leading or trailing zeroes, it falls back to `scientific()`.
     ```pycon
     >>> metric(1e40)
     '1.00 x 10⁴⁰'

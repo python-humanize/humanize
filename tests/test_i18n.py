@@ -98,8 +98,13 @@ def test_i18n() -> None:
         assert humanize.naturaltime(three_seconds) == "3 সেকেন্ড সময় আগে"
         assert humanize.precisedelta(one_min_three_seconds) == "1 মিনিট আর 7 সেকেন্ড"
 
+        humanize.i18n.activate("tr_TR")
+        assert humanize.naturaltime(three_seconds) == "3 saniye önce"
+        in_three_days = NOW + dt.timedelta(days=3)
+        assert humanize.naturaltime(in_three_days, when=NOW) == "3 gün sonra"
+
     except FileNotFoundError:
-        pytest.skip("Generate .mo with scripts/generate-translation-binaries.sh")
+        pytest.skip("Generate .mo with tox -e compile-translations")
 
     finally:
         humanize.i18n.deactivate()
@@ -124,7 +129,7 @@ def test_naturaltime_persian(seconds: int, expected: str) -> None:
         value = NOW + dt.timedelta(seconds=seconds)
         assert humanize.naturaltime(value, when=NOW) == expected
     except FileNotFoundError:
-        pytest.skip("Generate .mo with scripts/generate-translation-binaries.sh")
+        pytest.skip("Generate .mo with tox -e compile-translations")
     finally:
         humanize.deactivate()
 
@@ -158,7 +163,7 @@ def test_intcomma() -> None:
         assert humanize.intcomma("1.234.567,89") == "1.234.567,89"
 
     except FileNotFoundError:
-        pytest.skip("Generate .mo with scripts/generate-translation-binaries.sh")
+        pytest.skip("Generate .mo with tox -e compile-translations")
 
     finally:
         humanize.i18n.deactivate()
@@ -177,7 +182,7 @@ def test_naturaldelta() -> None:
         assert humanize.naturaldelta(seconds) == "1,234 años"
 
     except FileNotFoundError:
-        pytest.skip("Generate .mo with scripts/generate-translation-binaries.sh")
+        pytest.skip("Generate .mo with tox -e compile-translations")
 
     finally:
         humanize.i18n.deactivate()
@@ -187,6 +192,19 @@ def test_naturaldelta() -> None:
 @pytest.mark.parametrize(
     "locale, number, expected_result",
     [
+        # Quadrillion is 10**15, or a thousand times a trillion.
+        ("zh_CN", 10**12, "1.0 兆"),
+        ("zh_CN", 10**15 - 1, "1.0 千万亿"),
+        ("zh_CN", 10**15, "1.0 千万亿"),
+        ("zh_CN", 2 * 10**15, "2.0 千万亿"),
+        ("zh_CN", -(10**15), "-1.0 千万亿"),
+        ("zh_CN", 10**18, "1.0 百京"),
+        ("zh_HK", 10**12, "1.0 兆"),
+        ("zh_HK", 10**15 - 1, "1.0 千萬億"),
+        ("zh_HK", 10**15, "1.0 千萬億"),
+        ("zh_HK", 2 * 10**15, "2.0 千萬億"),
+        ("zh_HK", -(10**15), "-1.0 千萬億"),
+        ("zh_HK", 10**18, "1.0 百京"),
         # Italian uses comma as decimal separator
         ("it_IT", 1_000_000, "1,0 milione"),
         ("it_IT", 1_200_000, "1,2 milioni"),
@@ -267,7 +285,7 @@ def test_intword_i18n(locale: str, number: int, expected_result: str) -> None:
     try:
         humanize.i18n.activate(locale)
     except FileNotFoundError:
-        pytest.skip("Generate .mo with scripts/generate-translation-binaries.sh")
+        pytest.skip("Generate .mo with tox -e compile-translations")
     else:
         assert humanize.intword(number) == expected_result
     finally:
@@ -298,7 +316,7 @@ def test_naturalsize_i18n(locale: str, value: float, expected_result: str) -> No
     try:
         humanize.i18n.activate(locale)
     except FileNotFoundError:
-        pytest.skip("Generate .mo with scripts/generate-translation-binaries.sh")
+        pytest.skip("Generate .mo with tox -e compile-translations")
     else:
         assert humanize.naturalsize(value) == expected_result
     finally:
@@ -309,7 +327,7 @@ def test_naturalsize_i18n_binary() -> None:
     try:
         humanize.i18n.activate("fr_FR")
     except FileNotFoundError:
-        pytest.skip("Generate .mo with scripts/generate-translation-binaries.sh")
+        pytest.skip("Generate .mo with tox -e compile-translations")
     else:
         assert humanize.naturalsize(3000, binary=True) == "2.9 Kio"
     finally:
@@ -331,7 +349,7 @@ def test_naturaldelta_one_year_i18n(
     try:
         humanize.i18n.activate(locale)
     except FileNotFoundError:
-        pytest.skip("Generate .mo with scripts/generate-translation-binaries.sh")
+        pytest.skip("Generate .mo with tox -e compile-translations")
     else:
         assert humanize.naturaldelta(dt.timedelta(days=days)) == expected_result
     finally:
@@ -354,7 +372,7 @@ def test_langauge_codes(locale: str, expected_result: str) -> None:
     try:
         humanize.i18n.activate(locale)
     except FileNotFoundError:
-        pytest.skip("Generate .mo with scripts/generate-translation-binaries.sh")
+        pytest.skip("Generate .mo with tox -e compile-translations")
     else:
         assert humanize.ordinal(5) == expected_result
     finally:
@@ -379,7 +397,7 @@ def test_ordinal_genders(
     try:
         humanize.i18n.activate(locale)
     except FileNotFoundError:
-        pytest.skip("Generate .mo with scripts/generate-translation-binaries.sh")
+        pytest.skip("Generate .mo with tox -e compile-translations")
     else:
         assert humanize.ordinal(number, gender=gender) == expected_result
     finally:
@@ -452,7 +470,7 @@ class TestActivate:
             test_str = humanize.naturaltime(three_seconds)
             assert test_str == "3 seconds ago"
         except FileNotFoundError:
-            pytest.skip("Generate .mo with scripts/generate-translation-binaries.sh")
+            pytest.skip("Generate .mo with tox -e compile-translations")
 
         finally:
             humanize.i18n.deactivate()
@@ -509,6 +527,6 @@ def test_intword_unit_has_no_format_placeholder(locale: str) -> None:
         for value in (1_000, 1_000_000, 1_000_000_000, 10**12, 10**15, 10**100):
             assert "%" not in humanize.intword(value)
     except FileNotFoundError:
-        pytest.skip("Generate .mo with scripts/generate-translation-binaries.sh")
+        pytest.skip("Generate .mo with tox -e compile-translations")
     finally:
         humanize.i18n.deactivate()
