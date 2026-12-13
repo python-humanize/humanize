@@ -43,6 +43,7 @@ size or throughput. It is localized to:
 - Slovenian
 - Spanish
 - Swedish
+- Tamil
 - Turkish
 - Ukrainian
 - Uzbek
