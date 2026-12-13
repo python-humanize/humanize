@@ -106,3 +106,21 @@ def test_naturalsize(test_args: list[int] | list[int | bool], expected: str) -> 
 def test_naturalsize_custom_format_with_literal_text() -> None:
     assert humanize.naturalsize(3000, format="~%.1f") == "~3.0 kB"
     assert humanize.naturalsize(-3000, format="%.1f approx.") == "-3.0 approx. kB"
+
+
+@pytest.mark.parametrize(
+    "value, binary, gnu, format_spec, expected",
+    [
+        (999999, False, False, "~%.1f", "~1.0 MB"),
+        (3000, False, False, "2%.1f", "23.0 kB"),
+        (-3000, False, False, "size=%.1s", "size=- kB"),
+        (999999, False, False, "v2 %% %.1f", "v2 % 1.0 MB"),
+        (-(1024**2 - 1), True, False, "%.1f v2", "-1.0 v2 MiB"),
+        (1024**2 - 1, False, True, "~%.2e", "~1.02e+03K"),
+        (1024**2 - 1, False, True, "~%.3e", "~1.000e+00M"),
+    ],
+)
+def test_naturalsize_custom_format_rounding(
+    value: int, binary: bool, gnu: bool, format_spec: str, expected: str
+) -> None:
+    assert humanize.naturalsize(value, binary, gnu, format_spec) == expected
