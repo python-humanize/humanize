@@ -104,8 +104,17 @@ def naturalsize(
     # mantissa afterward; rounding can push it up to `base` (e.g. 999999 is
     # 999.999 kB, which formats to "1000.0 kB"). When that happens and a larger
     # suffix is available, step up one suffix so the result reads "1.0 MB".
-    if exp < len(suffix) and abs(float(format % (abs_bytes / (base**exp)))) >= base:
-        exp += 1
+    formatted: str = format % (bytes_ / (base**exp))
+    if exp < len(suffix):
+        try:
+            rounded = abs(float(formatted))
+        except ValueError:
+            # A custom format may add literal text around the number.
+            pass
+        else:
+            if rounded >= base:
+                exp += 1
+                formatted = format % (bytes_ / (base**exp))
+
     space = "" if gnu else " "
-    ret: str = format % (bytes_ / (base**exp)) + space + _(suffix[exp - 1])
-    return ret
+    return formatted + space + _(suffix[exp - 1])
