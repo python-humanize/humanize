@@ -107,6 +107,7 @@ def naturalsize(
     mantissa = bytes_ / (base**exp)
     formatted: str = format % mantissa
     if exp < len(suffix):
+        # Only load the regex machinery when promotion is possible.
         from re import search
 
         # Isolate the conversion so literal digits do not affect rounding.
