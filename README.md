@@ -30,6 +30,7 @@ size or throughput. It is localized to:
 - Indonesian
 - Italian
 - Japanese
+- Kannada
 - Klingon
 - Korean
 - Latvian
