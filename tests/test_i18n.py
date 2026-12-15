@@ -215,6 +215,10 @@ def test_naturaldelta() -> None:
         ("si_LK", 1_000_000, "1.0 මිලියන"),
         ("si_LK", 1_200_000, "1.2 මිලියන"),
         ("si_LK", 3_500_000_000, "3.5 බිලියන"),
+        ("da_DK", 1_000_000_000, "1.0 milliard"),
+        ("da_DK", 2_000_000_000, "2.0 milliarder"),
+        ("da_DK", 1_000_000_000_000, "1.0 billion"),
+        ("da_DK", 2_000_000_000_000, "2.0 billioner"),
         # Spanish uses dot as decimal separator
         ("es_ES", 1_000_000, "1.0 millón"),
         ("es_ES", 3_500_000, "3.5 millones"),

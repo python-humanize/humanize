@@ -263,8 +263,8 @@ msgstr[1] "millioner"
 #: src/humanize/number.py
 msgid "billion"
 msgid_plural "billion"
-msgstr[0] "billion"
-msgstr[1] "billioner"
+msgstr[0] "milliard"
+msgstr[1] "milliarder"
 
 #: src/humanize/number.py
 msgid "trillion"
