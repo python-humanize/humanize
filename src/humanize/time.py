@@ -49,7 +49,7 @@ class Unit(Enum):
 def _now() -> dt.datetime:
     import datetime as dt
 
-    return dt.datetime.now()
+    return dt.datetime.now()  # naive local time is intentional
 
 
 def _abs_timedelta(delta: dt.timedelta) -> dt.timedelta:
@@ -61,10 +61,7 @@ def _abs_timedelta(delta: dt.timedelta) -> dt.timedelta:
     Returns:
         datetime.timedelta: Absolute timedelta.
     """
-    if delta.days < 0:
-        now = _now()
-        return now - (now + delta)
-    return delta
+    return abs(delta)
 
 
 def _date_and_delta(

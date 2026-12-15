@@ -7,7 +7,6 @@
 [![GitHub Actions status](https://github.com/python-humanize/humanize/workflows/Test/badge.svg)](https://github.com/python-humanize/humanize/actions)
 [![codecov](https://codecov.io/gh/python-humanize/humanize/branch/main/graph/badge.svg)](https://codecov.io/gh/python-humanize/humanize)
 [![MIT License](https://img.shields.io/github/license/python-humanize/humanize.svg)](LICENCE)
-[![Tidelift](https://tidelift.com/badges/package/pypi/humanize)](https://tidelift.com/subscription/pkg/pypi-humanize?utm_source=pypi-humanize&utm_medium=badge)
 
 This modest package contains various common humanization utilities, like turning a
 number into a fuzzy human-readable duration ("3 minutes ago") or into a human-readable
@@ -27,6 +26,7 @@ size or throughput. It is localized to:
 - German
 - Greek
 - Hebrew
+- Hindi
 - Indonesian
 - Italian
 - Japanese
@@ -43,6 +43,7 @@ size or throughput. It is localized to:
 - Slovenian
 - Spanish
 - Swedish
+- Tamil
 - Turkish
 - Ukrainian
 - Uzbek
@@ -96,7 +97,7 @@ python3 -m pip install -e .
 >>> humanize.naturalday(dt.datetime.now())
 'today'
 >>> humanize.naturaldelta(dt.timedelta(seconds=1001))
-'16 minutes'
+'17 minutes'
 >>> humanize.naturalday(dt.datetime.now() - dt.timedelta(days=1))
 'yesterday'
 >>> humanize.naturalday(dt.date(2007, 6, 5))
@@ -216,6 +217,17 @@ How to change locale at runtime:
 '3 seconds ago'
 ```
 
+Number formatting also uses the locale's configured numeric separators:
+
+```pycon
+>>> _t = humanize.i18n.activate("tr_TR")
+>>> humanize.intcomma(1_234_567.89)
+'1.234.567,89'
+>>> humanize.intword(1_200_000)
+'1,2 milyon'
+>>> humanize.i18n.deactivate()
+```
+
 You can pass additional parameter `path` to `activate` to specify a path to search
 locales in.
 
@@ -242,7 +254,8 @@ each locale's `.po` file and compiles the binary `.mo` catalogs.
 How to add a new locale:
 
 ```sh
-msginit -i humanize.pot -o humanize/locale/<locale name>/LC_MESSAGES/humanize.po --locale <locale name>
+mkdir -p src/humanize/locale/<locale name>/LC_MESSAGES
+msginit -i humanize.pot -o src/humanize/locale/<locale name>/LC_MESSAGES/humanize.po --locale <locale name>
 ```
 
 Where `<locale name>` is a locale abbreviation, eg. `en_GB`, `pt_BR` or just `ru`, `fr`
