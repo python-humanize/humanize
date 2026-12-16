@@ -130,6 +130,9 @@ def ordinal(value: NumberOrString, gender: str = "male") -> str:
     """
     import math
 
+    if isinstance(value, bool):
+        raise TypeError("Boolean values are not supported")
+
     try:
         if not math.isfinite(float(value)):
             return _format_not_finite(float(value))
@@ -179,6 +182,8 @@ def intcomma(value: NumberOrString, ndigits: int | None = None) -> str:
 
     thousands_sep = thousands_separator()
     decimal_sep = decimal_separator()
+    if isinstance(value, bool):
+        raise TypeError("Boolean values are not supported")
     try:
         if isinstance(value, str):
             value = value.replace(thousands_sep, "").replace(decimal_sep, ".")
@@ -328,6 +333,9 @@ def apnumber(value: NumberOrString) -> str:
             is returned.
     """
     import math
+
+    if isinstance(value, bool):
+        raise TypeError("Boolean values are not supported")
 
     try:
         if not math.isfinite(float(value)):
@@ -581,6 +589,9 @@ def metric(value: float, unit: str = "", precision: int = 3) -> str:
         str:
     """
     import math
+
+    if isinstance(value, bool):
+        raise TypeError("Boolean values are not supported")
 
     if not math.isfinite(value):
         return _format_not_finite(value)

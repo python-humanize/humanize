@@ -141,6 +141,10 @@ def test_naturaldelta(test_input: float | dt.timedelta, expected: str) -> None:
     assert humanize.naturaldelta(test_input) == expected
     if not isinstance(test_input, str):
         assert humanize.naturaldelta(-test_input) == expected
+@pytest.mark.parametrize("value", [True, False])
+def test_naturaldelta_rejects_bool(value: bool) -> None:
+    with pytest.raises(TypeError):
+        humanize.naturaldelta(value)
 
 
 @pytest.mark.parametrize(
