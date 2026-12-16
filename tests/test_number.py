@@ -36,11 +36,12 @@ from humanize import number
 )
 def test_ordinal(test_input: str, expected: str) -> None:
     assert humanize.ordinal(test_input) == expected
+
+
 @pytest.mark.parametrize("value", [True, False])
 def test_ordinal_rejects_bool(value: bool) -> None:
     with pytest.raises(TypeError):
         humanize.ordinal(value)
-
 
 
 @pytest.mark.parametrize(
@@ -93,11 +94,12 @@ def test_intcomma_large_integer(sign: int) -> None:
     value = sign * (10**400 + 123)
     expected = ("-" if sign < 0 else "") + "10" + ",000" * 132 + ",123"
     assert humanize.intcomma(value) == expected
+
+
 @pytest.mark.parametrize("value", [True, False])
 def test_intcomma_rejects_bool(value: bool) -> None:
     with pytest.raises(TypeError):
         humanize.intcomma(value)
-
 
 
 def test_intword_powers() -> None:
@@ -220,6 +222,7 @@ def test_intword_rounding_rollover() -> None:
 )
 def test_apnumber(test_input: int | str, expected: str) -> None:
     assert humanize.apnumber(test_input) == expected
+
 
 @pytest.mark.parametrize("value", [True, False])
 def test_apnumber_rejects_bool(value: bool) -> None:
@@ -392,6 +395,8 @@ def test_clamp(test_args: list[typing.Any], expected: str) -> None:
 )
 def test_metric(test_args: list[typing.Any], expected: str) -> None:
     assert humanize.metric(*test_args) == expected
+
+
 @pytest.mark.parametrize("value", [True, False])
 def test_metric_rejects_bool(value: bool) -> None:
     with pytest.raises(TypeError):

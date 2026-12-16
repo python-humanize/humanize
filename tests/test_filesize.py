@@ -101,6 +101,8 @@ def test_naturalsize(test_args: list[int] | list[int | bool], expected: str) -> 
         test_args[0] = f"-{test_args[0]}"
 
     assert humanize.naturalsize(*test_args) == "-" + expected
+
+
 @pytest.mark.parametrize("value", [True, False])
 def test_naturalsize_rejects_bool(value: bool) -> None:
     with pytest.raises(TypeError):
