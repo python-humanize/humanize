@@ -195,10 +195,14 @@ def intcomma(value: NumberOrString, ndigits: int | None = None) -> str:
     except (TypeError, ValueError):
         return str(value)
 
-    if ndigits is not None:
-        result = f"{value:,.{ndigits}f}"
-    else:
+    if ndigits is None:
         result = f"{value:,}"
+    elif isinstance(value, int):
+        from decimal import Decimal
+
+        result = f"{Decimal(value):,.{ndigits}f}"
+    else:
+        result = f"{value:,.{ndigits}f}"
     if thousands_sep != "," or decimal_sep != ".":
         result = result.translate(str.maketrans(",.", thousands_sep + decimal_sep))
     return result
