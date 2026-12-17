@@ -2,9 +2,10 @@
 
 from __future__ import annotations
 
-__lazy_modules__ = {"bisect"}
+__lazy_modules__ = {"bisect", "decimal"}
 
 import bisect
+from decimal import Decimal
 
 from .i18n import _gettext as _
 from .i18n import _gettext_noop as N_
@@ -195,10 +196,12 @@ def intcomma(value: NumberOrString, ndigits: int | None = None) -> str:
     except (TypeError, ValueError):
         return str(value)
 
-    if ndigits is not None:
-        result = f"{value:,.{ndigits}f}"
-    else:
+    if ndigits is None:
         result = f"{value:,}"
+    elif isinstance(value, int):
+        result = f"{Decimal(value):,.{ndigits}f}"
+    else:
+        result = f"{value:,.{ndigits}f}"
     if thousands_sep != "," or decimal_sep != ".":
         result = result.translate(str.maketrans(",.", thousands_sep + decimal_sep))
     return result
