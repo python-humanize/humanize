@@ -258,7 +258,7 @@ msgstr[1] ""
 msgid "million"
 msgid_plural "million"
 msgstr[0] "milhão"
-msgstr[1] "milhão"
+msgstr[1] "milhões"
 
 #: src/humanize/number.py
 msgid "billion"
@@ -270,7 +270,7 @@ msgstr[1] "milhar de milhão"
 msgid "trillion"
 msgid_plural "trillion"
 msgstr[0] "bilião"
-msgstr[1] "bilião"
+msgstr[1] "biliões"
 
 #: src/humanize/number.py
 msgid "quadrillion"
@@ -282,7 +282,7 @@ msgstr[1] "mil biliões"
 msgid "quintillion"
 msgid_plural "quintillion"
 msgstr[0] "trilião"
-msgstr[1] "trilião"
+msgstr[1] "triliões"
 
 #: src/humanize/number.py
 msgid "sextillion"
