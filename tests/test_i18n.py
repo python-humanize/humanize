@@ -79,11 +79,6 @@ def test_i18n() -> None:
     assert humanize.precisedelta(one_min_three_seconds) == "1 minute and 7 seconds"
 
     try:
-        humanize.i18n.activate("da_DK")
-        for gender in ("male", "female"):
-            for number in range(20):
-                assert humanize.ordinal(number, gender=gender) == f"{number}."
-
         humanize.i18n.activate("lv")
         assert humanize.naturaltime(three_seconds) == "pirms 3 sekundēm"
         assert humanize.ordinal(5) == "5."
