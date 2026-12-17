@@ -88,6 +88,12 @@ def _date_and_delta(
             date = now - delta
         except (ValueError, TypeError):
             return None, value
+        except OverflowError:
+            import math
+
+            if isinstance(value, float) and math.isinf(value):
+                return None, value
+            raise
     return date, _abs_timedelta(delta)
 
 
@@ -269,6 +275,7 @@ def naturaltime(
     This is more or less compatible with Django's `naturaltime` filter.
 
     The time will be rounded to the nearest unit that makes sense.
+    Non-finite floats are returned as strings.
 
     Args:
         value (datetime.datetime, datetime.timedelta, int or float): A `datetime`, a
@@ -480,6 +487,8 @@ def precisedelta(
     format: str = "%0.2f",
 ) -> str:
     """Return a precise representation of a timedelta or number of seconds.
+
+    Non-finite floats are returned as strings.
 
     ```pycon
     >>> import datetime as dt
