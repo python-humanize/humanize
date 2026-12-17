@@ -101,12 +101,12 @@ msgstr ""
 #: src/humanize/filesize.py
 #, python-format
 msgid "%d Byte"
-msgstr ""
+msgstr "%d 字节"
 
 #: src/humanize/filesize.py
 #, python-format
 msgid "%d Bytes"
-msgstr ""
+msgstr "%d 字节"
 
 #: src/humanize/number.py
 msgctxt "0 (male)"
