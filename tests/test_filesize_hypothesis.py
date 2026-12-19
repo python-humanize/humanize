@@ -7,6 +7,8 @@ from hypothesis import strategies as st
 
 import humanize
 
+
+
 # Strategy for non-negative integers (naturalsize must never raise for these)
 non_negative_integers = st.integers(min_value=0, max_value=10**100)
 
