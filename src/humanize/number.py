@@ -191,11 +191,14 @@ def intcomma(value: NumberOrString, ndigits: int | None = None) -> str:
                 # when the string is grouped in threes, e.g. "1.234.567".
                 # Otherwise it is a plain decimal string such as
                 # "1234567.89", whose dot is a decimal point and must not
-                # be stripped in locales that group with a dot.
+                # be stripped in locales that group with a dot. A grouped
+                # number also never starts with a lone 0, so "0.123" is a
+                # plain decimal string too, not a group of three.
                 groups = value.split(thousands_sep)
                 first = groups[0].lstrip("+-")
                 if (
                     first.isdigit()
+                    and not first.startswith("0")
                     and len(first) <= 3
                     and all(len(group) == 3 and group.isdigit() for group in groups[1:])
                 ):
