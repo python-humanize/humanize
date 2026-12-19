@@ -143,11 +143,15 @@ def ordinal(value: NumberOrString, gender: str = "male") -> str:
     import math
 
     try:
+        # OverflowError: an int beyond the float range is finite by definition,
+        # so only a real float/str needs the non-finite check (#419).
         if not math.isfinite(float(value)):
             return _format_not_finite(float(value))
         value = int(value)
     except (TypeError, ValueError):
         return str(value)
+    except OverflowError:
+        value = int(value)
     gender = "male" if gender == "male" else "female"
     digit = 0 if value % 100 in (11, 12, 13) else value % 10
     return f"{value}{P_(*_ORDINAL_SUFFIXES[gender][digit])}"
@@ -273,11 +277,15 @@ def intword(value: NumberOrString, format: str = "%.1f") -> str:
     import math
 
     try:
+        # OverflowError: an int beyond the float range is finite by definition,
+        # so only a real float/str needs the non-finite check (#419).
         if not math.isfinite(float(value)):
             return _format_not_finite(float(value))
         value = int(value)
     except (TypeError, ValueError):
         return str(value)
+    except OverflowError:
+        value = int(value)
 
     if value < 0:
         value *= -1
