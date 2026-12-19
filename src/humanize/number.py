@@ -141,8 +141,10 @@ def ordinal(value: NumberOrString, gender: str = "male") -> str:
     return f"{value}{P_(*_ORDINAL_SUFFIXES[gender][digit])}"
 
 
-def intcomma(value: NumberOrString, ndigits: int | None = None) -> str:
-    """Converts an integer to a string containing commas every three digits.
+def intcomma(
+    value: NumberOrString, ndigits: int | None = None, separator: str = ""
+) -> str:
+    """Converts an integer to a string containing separators every three digits.
 
     For example, 3000 becomes "3,000" and 45000 becomes "45,000". To maintain some
     compatibility with Django's `intcomma`, this function also accepts floats.
@@ -165,23 +167,33 @@ def intcomma(value: NumberOrString, ndigits: int | None = None) -> str:
         '14,308.4'
         >>> intcomma(None)
         'None'
+        >>> intcomma(1234567, separator=".")
+        '1.234.567'
+        >>> intcomma(1234567, separator=" ")
+        '1 234 567'
+        >>> intcomma(1234567, separator="_")
+        '1_234_567'
 
         ```
 
     Args:
         value (int, float, str): Integer or float to convert.
         ndigits (int, None): Digits of precision for rounding after the decimal point.
+        separator (str): A string that will be inserted between thousands groups.
+            An empty string (the default) uses a comma.
 
     Returns:
-        str: String containing commas every three digits.
+        str: String with separators every three digits.
     """
     import math
 
     thousands_sep = thousands_separator()
     decimal_sep = decimal_separator()
+    sep = separator if separator else thousands_sep
     try:
         if isinstance(value, str):
-            value = value.replace(thousands_sep, "").replace(decimal_sep, ".")
+            test_sep = thousands_sep if not separator else separator
+            value = value.replace(test_sep, "").replace(decimal_sep, ".")
             if not math.isfinite(float(value)):
                 return _format_not_finite(float(value))
             if "." in value:
@@ -199,8 +211,8 @@ def intcomma(value: NumberOrString, ndigits: int | None = None) -> str:
         result = f"{value:,.{ndigits}f}"
     else:
         result = f"{value:,}"
-    if thousands_sep != "," or decimal_sep != ".":
-        result = result.translate(str.maketrans(",.", thousands_sep + decimal_sep))
+    if sep != "," or decimal_sep != ".":
+        result = result.translate(str.maketrans(",.", sep + decimal_sep))
     return result
 
 

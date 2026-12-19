@@ -75,6 +75,18 @@ def test_ordinal(test_input: str, expected: str) -> None:
         ([-math.inf], "-Inf"),
         (["nan"], "NaN"),
         (["-inf"], "-Inf"),
+        # Custom separator
+        ([1234567, None, "."], "1.234.567"),
+        ([1234567, None, " "], "1 234 567"),
+        ([1234567, None, "_"], "1_234_567"),
+        ([1234567, 2, "."], "1.234.567.00"),
+        ([1234567, 2, " "], "1 234 567.00"),
+        (["1.234.567", None, "."], "1.234.567"),
+        (["1 234 567", None, " "], "1 234 567"),
+        ([1234567, None, ","], "1,234,567"),
+        ([math.nan, None, "."], "NaN"),
+        ([math.inf, None, "."], "+Inf"),
+        ([-math.inf, None, "."], "-Inf"),
     ],
 )
 def test_intcomma(
