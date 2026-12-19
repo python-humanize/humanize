@@ -37,6 +37,7 @@ classifiers = [
 dynamic = [ "version" ]
 optional-dependencies.tests = [
   "freezegun",
+  "hypothesis",
   "pytest>=9",
   "pytest-benchmark",
   "pytest-codspeed",
