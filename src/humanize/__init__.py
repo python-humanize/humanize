@@ -56,7 +56,7 @@ __all__ = [
     "ordinal",
     "percent",
     "precisedelta",
-    "signed",
     "scientific",
+    "signed",
     "thousands_separator",
 ]
