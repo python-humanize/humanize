@@ -13,6 +13,7 @@ number into a fuzzy human-readable duration ("3 minutes ago") or into a human-re
 size or throughput. It is localized to:
 
 - Arabic
+- Azerbaijani
 - Basque
 - Bengali
 - Brazilian Portuguese

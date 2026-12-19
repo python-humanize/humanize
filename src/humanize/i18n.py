@@ -27,6 +27,7 @@ _THOUSANDS_SEPARATOR: dict[str | None, str] = {
     "hu_HU": " ",
     "lv": " ",
     "tr_TR": ".",
+    "az_AZ": ".",
 }
 
 # Mapping of locale to decimal separator
@@ -38,6 +39,7 @@ _DECIMAL_SEPARATOR: dict[str | None, str] = {
     "hu_HU": ",",
     "lv": ",",
     "tr_TR": ",",
+    "az_AZ": ",",
 }
 
 
