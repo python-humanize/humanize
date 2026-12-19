@@ -75,6 +75,18 @@ def test_ordinal(test_input: str, expected: str) -> None:
         ([-math.inf], "-Inf"),
         (["nan"], "NaN"),
         (["-inf"], "-Inf"),
+        # Custom separator
+        ([1234567, None, "."], "1.234.567"),
+        ([1234567, None, " "], "1 234 567"),
+        ([1234567, None, "_"], "1_234_567"),
+        ([1234567, 2, "."], "1.234.567.00"),
+        ([1234567, 2, " "], "1 234 567.00"),
+        (["1.234.567", None, "."], "1.234.567"),
+        (["1 234 567", None, " "], "1 234 567"),
+        ([1234567, None, ","], "1,234,567"),
+        ([math.nan, None, "."], "NaN"),
+        ([math.inf, None, "."], "+Inf"),
+        ([-math.inf, None, "."], "-Inf"),
     ],
 )
 def test_intcomma(
@@ -275,6 +287,51 @@ def test_fractional(test_input: float | str, expected: str) -> None:
 )
 def test_scientific(test_args: list[typing.Any], expected: str) -> None:
     assert humanize.scientific(*test_args) == expected
+
+
+@pytest.mark.parametrize(
+    "test_args, expected",
+    [
+        ([0.256], "26%"),
+        ([0.256, 1], "25.6%"),
+        ([0.256, 2], "25.60%"),
+        ([0.256, 0], "26%"),
+        ([1], "100%"),
+        ([0], "0%"),
+        ([0.0], "0%"),
+        ([-0.5], "-50%"),
+        ([-0.256], "-26%"),
+        (["0.5"], "50%"),
+        (["foo"], "foo"),
+        ([None], "None"),
+        ([math.nan], "NaN"),
+        ([math.inf], "+Inf"),
+        ([-math.inf], "-Inf"),
+    ],
+)
+def test_percent(test_args: list[typing.Any], expected: str) -> None:
+    assert humanize.percent(*test_args) == expected
+
+
+@pytest.mark.parametrize(
+    "test_args, expected",
+    [
+        ([1234], "+1,234"),
+        ([-5], "-5"),
+        ([0], "0"),
+        ([1_000_000], "+1,000,000"),
+        ([-1_234_567], "-1,234,567"),
+        (["1234"], "+1,234"),
+        (["-5"], "-5"),
+        ([None], "None"),
+        ([math.nan], "NaN"),
+        ([math.inf], "+Inf"),
+        ([-math.inf], "-Inf"),
+        (["foo"], "foo"),
+    ],
+)
+def test_signed(test_args: list[typing.Any], expected: str) -> None:
+    assert humanize.signed(*test_args) == expected
 
 
 @pytest.mark.parametrize(

@@ -17,7 +17,7 @@ def natural_list(items: Iterable[Any]) -> str:
 
     Examples:
         >>> natural_list(["one", "two", "three"])
-        'one, two and three'
+        'one, two, and three'
         >>> natural_list(["one", "two"])
         'one and two'
         >>> natural_list(["one"])
@@ -37,4 +37,4 @@ def natural_list(items: Iterable[Any]) -> str:
     elif len(item_list) == 2:
         return f"{item_list[0]} and {item_list[1]}"
     else:
-        return ", ".join(item_list[:-1]) + f" and {item_list[-1]}"
+        return ", ".join(item_list[:-1]) + ", and " + item_list[-1]
