@@ -280,6 +280,51 @@ def test_scientific(test_args: list[typing.Any], expected: str) -> None:
 @pytest.mark.parametrize(
     "test_args, expected",
     [
+        ([0.256], "26%"),
+        ([0.256, 1], "25.6%"),
+        ([0.256, 2], "25.60%"),
+        ([0.256, 0], "26%"),
+        ([1], "100%"),
+        ([0], "0%"),
+        ([0.0], "0%"),
+        ([-0.5], "-50%"),
+        ([-0.256], "-26%"),
+        (["0.5"], "50%"),
+        (["foo"], "foo"),
+        ([None], "None"),
+        ([math.nan], "NaN"),
+        ([math.inf], "+Inf"),
+        ([-math.inf], "-Inf"),
+    ],
+)
+def test_percent(test_args: list[typing.Any], expected: str) -> None:
+    assert humanize.percent(*test_args) == expected
+
+
+@pytest.mark.parametrize(
+    "test_args, expected",
+    [
+        ([1234], "+1,234"),
+        ([-5], "-5"),
+        ([0], "0"),
+        ([1_000_000], "+1,000,000"),
+        ([-1_234_567], "-1,234,567"),
+        (["1234"], "+1,234"),
+        (["-5"], "-5"),
+        ([None], "None"),
+        ([math.nan], "NaN"),
+        ([math.inf], "+Inf"),
+        ([-math.inf], "-Inf"),
+        (["foo"], "foo"),
+    ],
+)
+def test_signed(test_args: list[typing.Any], expected: str) -> None:
+    assert humanize.signed(*test_args) == expected
+
+
+@pytest.mark.parametrize(
+    "test_args, expected",
+    [
         ([1], "1"),
         ([None], None),
         ([0.0001, "{:.0%}"], "0%"),
