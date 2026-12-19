@@ -7,12 +7,11 @@ from hypothesis import strategies as st
 
 import humanize
 
-
 # Strategy for non-negative integers (naturalsize must never raise for these)
 non_negative_integers = st.integers(min_value=0, max_value=10**100)
 
 # Strategy for all integers (including negative)
-all_integers = st.integers(min_value=-10**100, max_value=10**100)
+all_integers = st.integers(min_value=-(10**100), max_value=10**100)
 
 
 @given(non_negative_integers)
@@ -51,9 +50,31 @@ def test_naturalsize_no_rounding_carry_1000(value: int) -> None:
     result = humanize.naturalsize(value)
     # After stripping the unit suffix, the mantissa must never be 1000.0
     # Check that "1000.0 " or "1000.0" (with suffix) does not appear
-    for suffix in (" kB", " MB", " GB", " TB", " PB", " EB", " ZB", " YB", " RB", " QB"):
+    for suffix in (
+        " kB",
+        " MB",
+        " GB",
+        " TB",
+        " PB",
+        " EB",
+        " ZB",
+        " YB",
+        " RB",
+        " QB",
+    ):
         assert f"1000.0{suffix}" not in result
-    for suffix in (" KiB", " MiB", " GiB", " TiB", " PiB", " EiB", " ZiB", " YiB", " RiB", " QiB"):
+    for suffix in (
+        " KiB",
+        " MiB",
+        " GiB",
+        " TiB",
+        " PiB",
+        " EiB",
+        " ZiB",
+        " YiB",
+        " RiB",
+        " QiB",
+    ):
         assert f"1000.0{suffix}" not in result
     for suffix in ("K", "M", "G", "T", "P", "E", "Z", "Y", "R", "Q"):
         assert f"1000.0{suffix}" not in result
