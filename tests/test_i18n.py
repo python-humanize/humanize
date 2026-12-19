@@ -204,6 +204,9 @@ def test_intcomma_locale_separators(locale: str, expected: str) -> None:
         # locales that group with a dot: it must not become 100x too big.
         assert humanize.intcomma("1234567.89") == expected
         assert humanize.intcomma("1234.5") == humanize.intcomma(1234.5)
+        # "0.123" looks like a group of three, but a grouped number never
+        # starts with a lone 0, so the dot stays a decimal point.
+        assert humanize.intcomma("0.123") == humanize.intcomma(0.123)
         # A grouped integer string still parses as grouped.
         assert humanize.intcomma(expected.split(",")[0]) == expected.split(",")[0]
     except FileNotFoundError:
