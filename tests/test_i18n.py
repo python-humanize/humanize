@@ -200,6 +200,12 @@ def test_intcomma_locale_separators(locale: str, expected: str) -> None:
         assert humanize.intcomma(1_234_567.89) == expected
         # The formatted output parses back to itself.
         assert humanize.intcomma(expected) == expected
+        # A plain decimal string keeps its dot as a decimal point, even in
+        # locales that group with a dot: it must not become 100x too big.
+        assert humanize.intcomma("1234567.89") == expected
+        assert humanize.intcomma("1234.5") == humanize.intcomma(1234.5)
+        # A grouped integer string still parses as grouped.
+        assert humanize.intcomma(expected.split(",")[0]) == expected.split(",")[0]
     except FileNotFoundError:
         pytest.skip("Generate .mo with tox -e compile-translations")
     finally:
