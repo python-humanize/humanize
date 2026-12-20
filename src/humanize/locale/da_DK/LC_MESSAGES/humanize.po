@@ -331,8 +331,8 @@ msgstr[1] "%d mikrosekunder"
 #, python-format
 msgid "%d millisecond"
 msgid_plural "%d milliseconds"
-msgstr[0] "%d millsekund"
-msgstr[1] "%d millsekunder"
+msgstr[0] "%d millisekund"
+msgstr[1] "%d millisekunder"
 
 #: src/humanize/time.py
 msgid "a moment"
