@@ -308,6 +308,11 @@ def test_intword_i18n(locale: str, number: int, expected_result: str) -> None:
         ("fr_FR", 42_000_000, "42.0 Mo"),
         ("fr_FR", 42_000_000_000, "42.0 Go"),
         ("fr_FR", -42_000, "-42.0 Ko"),
+        ("ar", 1, "1 بايت"),
+        ("ar", 42, "42 بايت"),
+        ("ar", 42_000, "42.0 كيلوبايت"),
+        ("ar", 42_000_000, "42.0 ميجابايت"),
+        ("ar", 42_000_000_000, "42.0 جيجابايت"),
     ],
 )
 def test_naturalsize_i18n(locale: str, value: float, expected_result: str) -> None:
@@ -328,6 +333,17 @@ def test_naturalsize_i18n_binary() -> None:
         pytest.skip("Generate .mo with tox -e compile-translations")
     else:
         assert humanize.naturalsize(3000, binary=True) == "2.9 Kio"
+    finally:
+        humanize.i18n.deactivate()
+
+
+def test_naturalsize_i18n_binary_ar() -> None:
+    try:
+        humanize.i18n.activate("ar")
+    except FileNotFoundError:
+        pytest.skip("Generate .mo with tox -e compile-translations")
+    else:
+        assert humanize.naturalsize(3000, binary=True) == "2.9 كيبيبايت"
     finally:
         humanize.i18n.deactivate()
 

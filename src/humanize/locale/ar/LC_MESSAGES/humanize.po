@@ -21,93 +21,93 @@ msgstr ""
 
 #: src/humanize/filesize.py
 msgid "kB"
-msgstr ""
+msgstr "كيلوبايت"
 
 #: src/humanize/filesize.py
 msgid "MB"
-msgstr ""
+msgstr "ميجابايت"
 
 #: src/humanize/filesize.py
 msgid "GB"
-msgstr ""
+msgstr "جيجابايت"
 
 #: src/humanize/filesize.py
 msgid "TB"
-msgstr ""
+msgstr "تيرابايت"
 
 #: src/humanize/filesize.py
 msgid "PB"
-msgstr ""
+msgstr "بيتابايت"
 
 #: src/humanize/filesize.py
 msgid "EB"
-msgstr ""
+msgstr "إكسابايت"
 
 #: src/humanize/filesize.py
 msgid "ZB"
-msgstr ""
+msgstr "زيتابايت"
 
 #: src/humanize/filesize.py
 msgid "YB"
-msgstr ""
+msgstr "يوتابايت"
 
 #: src/humanize/filesize.py
 msgid "RB"
-msgstr ""
+msgstr "رونابايت"
 
 #: src/humanize/filesize.py
 msgid "QB"
-msgstr ""
+msgstr "كويتابايت"
 
 #: src/humanize/filesize.py
 msgid "KiB"
-msgstr ""
+msgstr "كيبيبايت"
 
 #: src/humanize/filesize.py
 msgid "MiB"
-msgstr ""
+msgstr "ميبيبايت"
 
 #: src/humanize/filesize.py
 msgid "GiB"
-msgstr ""
+msgstr "جيبيبايت"
 
 #: src/humanize/filesize.py
 msgid "TiB"
-msgstr ""
+msgstr "تيبيبايت"
 
 #: src/humanize/filesize.py
 msgid "PiB"
-msgstr ""
+msgstr "بيبيبايت"
 
 #: src/humanize/filesize.py
 msgid "EiB"
-msgstr ""
+msgstr "إكسبيبايت"
 
 #: src/humanize/filesize.py
 msgid "ZiB"
-msgstr ""
+msgstr "زيبيبايت"
 
 #: src/humanize/filesize.py
 msgid "YiB"
-msgstr ""
+msgstr "يوبيبايت"
 
 #: src/humanize/filesize.py
 msgid "RiB"
-msgstr ""
+msgstr "روبيبايت"
 
 #: src/humanize/filesize.py
 msgid "QiB"
-msgstr ""
+msgstr "كويبيبايت"
 
 #: src/humanize/filesize.py
 #, python-format
 msgid "%d Byte"
-msgstr ""
+msgstr "%d بايت"
 
 #: src/humanize/filesize.py
 #, python-format
 msgid "%d Bytes"
-msgstr ""
+msgstr "%d بايت"
 
 #: src/humanize/number.py
 msgctxt "0 (male)"
