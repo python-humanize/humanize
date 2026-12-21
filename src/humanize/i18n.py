@@ -40,6 +40,16 @@ _DECIMAL_SEPARATOR: dict[str | None, str] = {
     "tr_TR": ",",
 }
 
+# Language-code aliases resolve to these regional catalogs via gettext,
+# e.g. activate("fr") loads the fr_FR translations.
+_LOCALE_ALIASES: dict[str, str] = {
+    "de": "de_DE",
+    "fr": "fr_FR",
+    "hu": "hu_HU",
+    "it": "it_IT",
+    "tr": "tr_TR",
+}
+
 
 def _get_default_locale_path() -> pathlib.Path | None:
     package = __spec__ and __spec__.parent
@@ -195,13 +205,20 @@ def _pgettext_noop(msgctxt: str, message: str) -> tuple[str, str]:
     return msgctxt, message
 
 
+def _separator(separators: dict[str | None, str], default: str) -> str:
+    locale = getattr(_CURRENT, "locale", None)
+    if locale is not None:
+        locale = _LOCALE_ALIASES.get(locale, locale)
+    return separators.get(locale, default)
+
+
 def thousands_separator() -> str:
     """Return the thousands separator for a locale, default to comma.
 
     Returns:
          str: Thousands separator.
     """
-    return _THOUSANDS_SEPARATOR.get(getattr(_CURRENT, "locale", None), ",")
+    return _separator(_THOUSANDS_SEPARATOR, ",")
 
 
 def decimal_separator() -> str:
@@ -210,4 +227,4 @@ def decimal_separator() -> str:
     Returns:
          str: Decimal separator.
     """
-    return _DECIMAL_SEPARATOR.get(getattr(_CURRENT, "locale", None), ".")
+    return _separator(_DECIMAL_SEPARATOR, ".")
