@@ -326,6 +326,24 @@ def test_naturaldate(test_input: dt.date, expected: str) -> None:
     assert humanize.naturaldate(test_input) == expected
 
 
+@freeze_time("2024-01-01 23:30:00+00:00")
+@pytest.mark.parametrize(
+    "value, expected_utc, expected_local",
+    [
+        (dt.datetime(2024, 6, 2, 12, tzinfo=dt.UTC), "Jun 02 2024", "Jun 02"),
+        (dt.datetime(2023, 8, 2, 12, tzinfo=dt.UTC), "Aug 02", "Aug 02 2023"),
+    ],
+)
+def test_naturaldate_year_cutoff_in_local_time(
+    value: dt.datetime, expected_utc: str, expected_local: str
+) -> None:
+    # In UTC+02 today is Jan 2, but the target date is unchanged.
+    # The distance crosses the 152/153-day boundary in opposite directions.
+    local = value.astimezone(dt.timezone(dt.timedelta(hours=2)))
+    assert humanize.naturaldate(value) == expected_utc
+    assert humanize.naturaldate(local) == expected_local
+
+
 @freeze_time("2023-10-15 23:00:00+00:00")
 def test_naturaldate_tz_aware() -> None:
     """naturaldate should compare dates in the timezone of the given value."""
