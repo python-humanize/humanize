@@ -181,7 +181,28 @@ def intcomma(value: NumberOrString, ndigits: int | None = None) -> str:
     decimal_sep = decimal_separator()
     try:
         if isinstance(value, str):
-            value = value.replace(thousands_sep, "").replace(decimal_sep, ".")
+            if decimal_sep == ".":
+                value = value.replace(thousands_sep, "")
+            elif decimal_sep in value:
+                # Locale-formatted, e.g. "1.234.567,89" in de_DE/es_ES.
+                value = value.replace(thousands_sep, "").replace(decimal_sep, ".")
+            elif thousands_sep in value:
+                # No decimal separator: only strip the thousands separator
+                # when the string is grouped in threes, e.g. "1.234.567".
+                # Otherwise it is a plain decimal string such as
+                # "1234567.89", whose dot is a decimal point and must not
+                # be stripped in locales that group with a dot. A grouped
+                # number also never starts with a lone 0, so "0.123" is a
+                # plain decimal string too, not a group of three.
+                groups = value.split(thousands_sep)
+                first = groups[0].lstrip("+-")
+                if (
+                    first.isdigit()
+                    and not first.startswith("0")
+                    and len(first) <= 3
+                    and all(len(group) == 3 and group.isdigit() for group in groups[1:])
+                ):
+                    value = value.replace(thousands_sep, "")
             if not math.isfinite(float(value)):
                 return _format_not_finite(float(value))
             if "." in value:
