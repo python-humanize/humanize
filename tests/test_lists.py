@@ -58,3 +58,6 @@ def test_natural_list_bad_conjunction(bad_conjunction: Any) -> None:
     with pytest.raises(TypeError):
         humanize.natural_list(["a", "b"], conjunction=bad_conjunction)
 
+def test_natural_list_conjunction_with_generator() -> None:
+    items = (x for x in ["one", "two", "three"])
+    assert humanize.natural_list(items, conjunction="or") == "one, two or three"
