@@ -2,8 +2,8 @@
 
 ## Usage
 
-`natural_list` joins items with commas and the word "and". Use the
-`conjunction` argument to change that word:
+`natural_list` joins items with commas and the word "and". Use the `conjunction`
+argument to change that word:
 
 ```pycon
 >>> import humanize
