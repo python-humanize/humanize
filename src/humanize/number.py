@@ -78,6 +78,13 @@ _APNUMBER_WORDS = (
 )
 
 
+def _unit_separator(unit: str, prefix: str = "") -> str:
+    """Return the separator that goes between a number and its unit or prefix."""
+    if not (unit or prefix) or unit in ("°", "′", "″"):
+        return ""
+    return " "
+
+
 def _format_not_finite(value: float) -> str:
     """Utility function to handle infinite and nan cases."""
     import math
@@ -569,6 +576,8 @@ def metric(value: float, unit: str = "", precision: int = 3) -> str:
     ```pycon
     >>> metric(1e40)
     '1.00 x 10⁴⁰'
+    >>> metric(1e40, "V")
+    '1.00 x 10⁴⁰ V'
 
     ```
 
@@ -587,7 +596,8 @@ def metric(value: float, unit: str = "", precision: int = 3) -> str:
     exponent = math.floor(math.log10(abs(value))) if value != 0 else 0
 
     if exponent >= 33 or exponent < -30:
-        return scientific(value, precision - 1) + unit
+        space = _unit_separator(unit)
+        return f"{scientific(value, precision - 1)}{space}{unit}"
 
     old_bucket = exponent // 3 * 3
     value /= 10**old_bucket
@@ -606,9 +616,6 @@ def metric(value: float, unit: str = "", precision: int = 3) -> str:
     else:
         ordinal_ = ""
     value_ = format(value, f".{digits}f")
-    if not (unit or ordinal_) or unit in ("°", "′", "″"):
-        space = ""
-    else:
-        space = " "
+    space = _unit_separator(unit, ordinal_)
 
     return f"{value_}{space}{ordinal_}{unit}"
