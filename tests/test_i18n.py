@@ -190,6 +190,9 @@ def test_naturaldelta() -> None:
 @pytest.mark.parametrize(
     "locale, number, expected_result",
     [
+        ("ka_GE", 1_000_000, "1.0 მილიონი"),
+        ("ka_GE", 1_000_000_000, "1.0 მილიარდი"),
+        ("ka_GE", 1_000_000_000_000, "1.0 ტრილიონი"),
         # Quadrillion is 10**15, or a thousand times a trillion.
         ("zh_CN", 10**12, "1.0 兆"),
         ("zh_CN", 10**15 - 1, "1.0 千万亿"),
@@ -293,6 +296,8 @@ def test_intword_i18n(locale: str, number: int, expected_result: str) -> None:
 @pytest.mark.parametrize(
     "locale, value, expected_result",
     [
+        ("ka_GE", 1, "1 ბაიტი"),
+        ("ka_GE", 42, "42 ბაიტი"),
         ("fr_FR", 1, "1 octet"),
         ("fr_FR", 42, "42 octets"),
         ("fa_IR", 0, "0 بایت"),
@@ -335,6 +340,10 @@ def test_naturalsize_i18n_binary() -> None:
 @pytest.mark.parametrize(
     "locale, days, expected_result",
     [
+        ("ka_GE", 365, "ერთი წელი"),
+        ("ka_GE", 370, "1 წელი, 5 დღე"),
+        ("ka_GE", 396, "1 წელი, 1 თვე"),
+        ("ka_GE", 425, "1 წელი, 2 თვე"),
         ("bn_BD", 365, "এক বছর"),
         ("bn_BD", 370, "1 বছর, 5 দিন"),
         ("bn_BD", 396, "1 বছর, 1 মাস"),
