@@ -322,14 +322,14 @@ msgstr[0] "δέκα τριακονταδυάκις εκατομμύριο"
 msgstr[1] "δέκα τριακονταδυάκις εκατομμύρια"
 
 #: src/humanize/time.py
-#, fuzzy, python-format
+#, python-format
 msgid "%d microsecond"
 msgid_plural "%d microseconds"
 msgstr[0] "%d εκατομμυριοστό του δευτερολέπτου"
 msgstr[1] "%d εκατομμυριοστά του δευτερολέπτου"
 
 #: src/humanize/time.py
-#, fuzzy, python-format
+#, python-format
 msgid "%d millisecond"
 msgid_plural "%d milliseconds"
 msgstr[0] "%d χιλιοστό του δευτερολέπτου"
