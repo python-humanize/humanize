@@ -23,6 +23,7 @@ size or throughput. It is localized to:
 - European Portuguese
 - Finnish
 - French
+- Georgian
 - German
 - Greek
 - Hebrew
