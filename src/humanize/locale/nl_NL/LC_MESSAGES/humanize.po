@@ -322,14 +322,14 @@ msgstr[0] "googol"
 msgstr[1] "googol"
 
 #: src/humanize/time.py
-#, fuzzy, python-format
+#, python-format
 msgid "%d microsecond"
 msgid_plural "%d microseconds"
 msgstr[0] "%d microseconde"
 msgstr[1] "%d microseconden"
 
 #: src/humanize/time.py
-#, fuzzy, python-format
+#, python-format
 msgid "%d millisecond"
 msgid_plural "%d milliseconds"
 msgstr[0] "%d milliseconde"
