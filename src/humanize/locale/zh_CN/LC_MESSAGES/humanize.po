@@ -384,7 +384,7 @@ msgstr[1] "%d天"
 
 #: src/humanize/time.py
 msgid "a month"
-msgstr "1月"
+msgstr "1个月"
 
 #: src/humanize/time.py
 msgid "a year"
@@ -394,8 +394,8 @@ msgstr "1年"
 #, python-format
 msgid "%d month"
 msgid_plural "%d months"
-msgstr[0] "%d月"
-msgstr[1] "%d月"
+msgstr[0] "%d个月"
+msgstr[1] "%d个月"
 
 #: src/humanize/time.py
 #, python-format
@@ -406,7 +406,7 @@ msgstr[1] "1年又%d天"
 
 #: src/humanize/time.py
 msgid "1 year, 1 month"
-msgstr "1年又1月"
+msgstr "1年又1个月"
 
 #: src/humanize/time.py
 #, python-format
@@ -419,8 +419,8 @@ msgstr[1] "%d年"
 #, python-format
 msgid "1 year, %d month"
 msgid_plural "1 year, %d months"
-msgstr[0] "1年又%d月"
-msgstr[1] "1年又%d月"
+msgstr[0] "1年又%d个月"
+msgstr[1] "1年又%d个月"
 
 #: src/humanize/time.py
 #, python-format
