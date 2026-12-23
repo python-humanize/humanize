@@ -11,7 +11,7 @@ from enum import Enum
 from functools import total_ordering
 
 from .i18n import _gettext as _
-from .i18n import _ngettext
+from .i18n import _ngettext, decimal_separator
 from .number import intcomma
 
 TYPE_CHECKING = False
@@ -657,8 +657,10 @@ def precisedelta(
         if fmt_value > 0 or (not texts and unit == min_unit):
             _fmt_value = 2 if 1 < fmt_value < 2 else int(fmt_value)
             fmt_txt = _ngettext(singular_txt, plural_txt, _fmt_value)
+            shown: float | str = fmt_value
             if unit == min_unit and math.modf(fmt_value)[0] > 0:
-                fmt_txt = fmt_txt.replace("%d", format)
+                fmt_txt = fmt_txt.replace("%d", "%s")
+                shown = (format % fmt_value).replace(".", decimal_separator())
             elif unit == YEARS:
                 if math.modf(fmt_value)[0] == 0:
                     fmt_value = int(fmt_value)
@@ -666,7 +668,7 @@ def precisedelta(
                 texts.append(fmt_txt % intcomma(fmt_value))
                 continue
 
-            texts.append(fmt_txt % fmt_value)
+            texts.append(fmt_txt % shown)
 
         if unit == min_unit:
             break
