@@ -104,8 +104,31 @@ def naturalsize(
     # mantissa afterward; rounding can push it up to `base` (e.g. 999999 is
     # 999.999 kB, which formats to "1000.0 kB"). When that happens and a larger
     # suffix is available, step up one suffix so the result reads "1.0 MB".
-    if exp < len(suffix) and abs(float(format % (abs_bytes / (base**exp)))) >= base:
-        exp += 1
+    mantissa = bytes_ / (base**exp)
+    formatted: str = format % mantissa
+    if exp < len(suffix):
+        # Only load the regex machinery when promotion is possible.
+        from re import search
+
+        # Isolate the conversion so literal digits do not affect rounding.
+        conversion = search(
+            r"%[#0 +\-]*[0-9]*(?:\.[0-9]*)?[hlL]?[diueEfFgGrsa]",
+            format.replace("%%", ""),
+        )
+        if conversion:
+            number_format = conversion[0]
+            number: str = (
+                formatted if number_format == format else number_format % mantissa
+            )
+            try:
+                rounded = abs(float(number))
+            except ValueError:
+                # String precision can truncate the numeric conversion.
+                pass
+            else:
+                if rounded >= base:
+                    exp += 1
+                    formatted = format % (bytes_ / (base**exp))
+
     space = "" if gnu else " "
-    ret: str = format % (bytes_ / (base**exp)) + space + _(suffix[exp - 1])
-    return ret
+    return formatted + space + _(suffix[exp - 1])
