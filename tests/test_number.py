@@ -212,6 +212,11 @@ def test_apnumber(test_input: int | str, expected: str) -> None:
     assert humanize.apnumber(test_input) == expected
 
 
+def test_apnumber_accepts_integers_larger_than_float_range() -> None:
+    value = 10**400
+    assert humanize.apnumber(value) == str(value)
+
+
 @pytest.mark.parametrize(
     "test_input, expected",
     [
@@ -244,6 +249,11 @@ def test_apnumber(test_input: int | str, expected: str) -> None:
 )
 def test_fractional(test_input: float | str, expected: str) -> None:
     assert humanize.fractional(test_input) == expected
+
+
+def test_fractional_accepts_integers_larger_than_float_range() -> None:
+    value = 10**400
+    assert humanize.fractional(value) == str(value)
 
 
 @pytest.mark.parametrize(
