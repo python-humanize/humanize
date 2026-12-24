@@ -100,6 +100,11 @@ def naturalsize(
     from math import log
 
     exp = int(min(log(abs_bytes, base), len(suffix)))
+    # log() can round up to the next integer for a value just below a boundary
+    # (10**15 - 1 gives exactly 5.0 with base 1000), which leaves the mantissa
+    # below 1 and reports the wrong unit. Step back to the unit that fits.
+    while exp > 1 and abs_bytes < base**exp:
+        exp -= 1
     # The suffix is chosen from the unrounded byte count, but `format` rounds the
     # mantissa afterward; rounding can push it up to `base` (e.g. 999999 is
     # 999.999 kB, which formats to "1000.0 kB"). When that happens and a larger
