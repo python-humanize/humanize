@@ -101,6 +101,10 @@ def test_i18n() -> None:
         in_three_days = NOW + dt.timedelta(days=3)
         assert humanize.naturaltime(in_three_days, when=NOW) == "3 gün sonra"
 
+        humanize.i18n.activate("vi_VN")
+        assert humanize.naturaltime(three_seconds) == "3 giây trước"
+        assert humanize.naturaltime(in_three_days, when=NOW) == "3 ngày nữa"
+
     except FileNotFoundError:
         pytest.skip("Generate .mo with tox -e compile-translations")
 
