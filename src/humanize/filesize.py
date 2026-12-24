@@ -80,6 +80,8 @@ def naturalsize(
     Returns:
         str: Human readable representation of a filesize.
     """
+    import math
+
     if gnu:
         suffix = suffixes["gnu"]
     elif binary:
@@ -89,6 +91,10 @@ def naturalsize(
 
     base = 1024 if (gnu or binary) else 1000
     bytes_ = float(value)
+    if not math.isfinite(bytes_):
+        from humanize.number import _format_not_finite
+
+        return _format_not_finite(bytes_)
     abs_bytes = abs(bytes_)
 
     if abs_bytes == 1 and not gnu:
