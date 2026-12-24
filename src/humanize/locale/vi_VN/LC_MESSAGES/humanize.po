@@ -433,7 +433,7 @@ msgstr[1] "un an et %d mois"
 #: src/humanize/time.py
 #, python-format
 msgid "%s from now"
-msgstr "%s ngày tới"
+msgstr "%s nữa"
 
 #: src/humanize/time.py
 #, python-format
