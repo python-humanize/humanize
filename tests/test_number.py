@@ -38,6 +38,12 @@ def test_ordinal(test_input: str, expected: str) -> None:
     assert humanize.ordinal(test_input) == expected
 
 
+def test_intword_huge_integers():
+    assert humanize.intword(10**100 - 1) == "1.0 googol"
+    assert humanize.intword(10**400) == f"{'1' + '0' * 300}.0 googol"
+    assert humanize.intword(-(10**400)) == f"-{'1' + '0' * 300}.0 googol"
+
+
 @pytest.mark.parametrize(
     "test_args, expected",
     [
