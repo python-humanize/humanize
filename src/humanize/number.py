@@ -281,7 +281,19 @@ def intword(value: NumberOrString, format: str = "%.1f") -> str:
     ordinal -= 1
     power = powers[ordinal]
     chopped = value / power
-    rounded_value = float(format % chopped)
+    try:
+        rounded_value = float(format % chopped)
+    except ValueError:
+        # A format such as "≈%.1f" includes literal text. Only the numeric
+        # conversion determines rounding, carry and the translated unit.
+        import re
+
+        conversion = re.search(
+            r"%[-+ #0]*\d*(?:\.\d*)?[diueEfFgG]", format.replace("%%", "")
+        )
+        if conversion is None:
+            raise
+        rounded_value = float(conversion[0] % chopped)
 
     if not largest_ordinal and rounded_value == powers[ordinal + 1] // power:
         # After rounding, we end up just at the next power. Compare against the
