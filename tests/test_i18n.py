@@ -277,6 +277,8 @@ def test_naturaldelta() -> None:
             2_100_000_000_000_000_000_000_000_000_000_000_000,
             "2100,0 quintilliards",
         ),
+        ("de_DE", 10**27, "1,0 Quadrilliarde"),
+        ("de_DE", 2 * 10**27, "2,0 Quadrilliarden"),
     ],
 )
 def test_intword_i18n(locale: str, number: int, expected_result: str) -> None:
@@ -339,6 +341,7 @@ def test_naturalsize_i18n_binary() -> None:
         ("bn_BD", 370, "1 বছর, 5 দিন"),
         ("bn_BD", 396, "1 বছর, 1 মাস"),
         ("bn_BD", 425, "1 বছর, 2 মাস"),
+        ("de_DE", 396, "ein Jahr und ein Monat"),
     ],
 )
 def test_naturaldelta_one_year_i18n(
