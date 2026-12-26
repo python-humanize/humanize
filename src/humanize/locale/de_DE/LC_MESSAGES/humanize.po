@@ -300,8 +300,8 @@ msgstr[1] "Quadrillionen"
 #: src/humanize/number.py
 msgid "octillion"
 msgid_plural "octillion"
-msgstr[0] "Quadrillarde"
-msgstr[1] "Quadrillarden"
+msgstr[0] "Quadrilliarde"
+msgstr[1] "Quadrilliarden"
 
 #: src/humanize/number.py
 msgid "nonillion"
@@ -407,7 +407,7 @@ msgstr[1] "ein Jahr und %d Tage"
 
 #: src/humanize/time.py
 msgid "1 year, 1 month"
-msgstr "ein Monat"
+msgstr "ein Jahr und ein Monat"
 
 #: src/humanize/time.py
 #, python-format
