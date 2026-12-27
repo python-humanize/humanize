@@ -500,7 +500,19 @@ def precisedelta(
 
     ```
 
-    Instead, the `minimum_unit` can be changed to have a better resolution;
+    Rounding the milliseconds can carry into seconds and then into minutes.
+    With three decimal places the same duration stays just below a minute:
+
+    ```pycon
+    >>> almost = dt.timedelta(seconds=59, microseconds=999_996)
+    >>> precisedelta(almost, minimum_unit="milliseconds", format="%.2f")
+    '1 minute'
+    >>> precisedelta(almost, minimum_unit="milliseconds", format="%.3f")
+    '59 seconds and 999.996 milliseconds'
+
+    ```
+
+    The `minimum_unit` can be changed to have a better resolution;
     the function will still readjust the unit to use the greatest of the
     units that does not lose precision.
 
