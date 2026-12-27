@@ -280,7 +280,6 @@ msgstr[0] "triệu tỷ"
 msgstr[1] "triệu tỷ"
 
 #: src/humanize/number.py
-#, fuzzy
 msgid "quintillion"
 msgid_plural "quintillion"
 msgstr[0] "tỷ tỷ"

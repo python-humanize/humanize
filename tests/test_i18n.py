@@ -203,6 +203,8 @@ def test_naturaldelta() -> None:
         ("zh_HK", 2 * 10**15, "2.0 千萬億"),
         ("zh_HK", -(10**15), "-1.0 千萬億"),
         ("zh_HK", 10**18, "1.0 百京"),
+        ("vi_VN", 10**18, "1.0 tỷ tỷ"),
+        ("vi_VN", 2 * 10**18, "2.0 tỷ tỷ"),
         # Italian uses comma as decimal separator
         ("it_IT", 1_000_000, "1,0 milione"),
         ("it_IT", 1_200_000, "1,2 milioni"),
