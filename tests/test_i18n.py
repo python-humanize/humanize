@@ -488,3 +488,12 @@ def test_intword_unit_has_no_format_placeholder(locale: str) -> None:
         pytest.skip("Generate .mo with tox -e compile-translations")
     finally:
         humanize.i18n.deactivate()
+
+
+@pytest.mark.parametrize("minutes, expected", [(1, "1 分钟"), (5, "5 分钟")])
+def test_naturaldelta_minutes_zh_cn(minutes: int, expected: str) -> None:
+    humanize.i18n.activate("zh_CN")
+    try:
+        assert humanize.naturaldelta(dt.timedelta(minutes=minutes)) == expected
+    finally:
+        humanize.i18n.deactivate()

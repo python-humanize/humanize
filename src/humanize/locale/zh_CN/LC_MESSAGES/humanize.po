@@ -351,7 +351,7 @@ msgstr[1] "%d秒"
 
 #: src/humanize/time.py
 msgid "a minute"
-msgstr "1分"
+msgstr "1分钟"
 
 #: src/humanize/time.py
 msgid "an hour"
@@ -361,8 +361,8 @@ msgstr "1小时"
 #, python-format
 msgid "%d minute"
 msgid_plural "%d minutes"
-msgstr[0] "%d分"
-msgstr[1] "%d分"
+msgstr[0] "%d分钟"
+msgstr[1] "%d分钟"
 
 #: src/humanize/time.py
 msgid "a day"
