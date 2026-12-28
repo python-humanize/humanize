@@ -297,6 +297,13 @@ def test_clamp(test_args: list[typing.Any], expected: str) -> None:
     assert humanize.clamp(*test_args) == expected
 
 
+def test_clamp_large_integers() -> None:
+    value = 10**400
+    assert humanize.clamp(value, ceil=100) == ">100"
+    assert humanize.clamp(-value, floor=0) == "<0"
+    assert humanize.clamp(value) == str(value)
+
+
 @pytest.mark.parametrize(
     "test_args, expected",
     [
