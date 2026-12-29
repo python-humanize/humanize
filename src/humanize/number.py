@@ -453,6 +453,7 @@ def scientific(value: NumberOrString, precision: int = 2) -> str:
     fmt = f"{{:.{int(precision)}e}}"
     n = fmt.format(value)
     part1, part2 = n.split("e")
+    part1 = part1.replace(".", decimal_separator())
     # Normalise exponent: int() strips the "+" sign and leading zeros,
     # while preserving "-" and a single "0" for 10⁰.
     return part1 + " x 10" + str(int(part2)).translate(_SUPERSCRIPT_TRANS)
@@ -605,7 +606,7 @@ def metric(value: float, unit: str = "", precision: int = 3) -> str:
         ordinal_ = "mμnpfazyrq"[(-exponent - 1) // 3]
     else:
         ordinal_ = ""
-    value_ = format(value, f".{digits}f")
+    value_ = format(value, f".{digits}f").replace(".", decimal_separator())
     if not (unit or ordinal_) or unit in ("°", "′", "″"):
         space = ""
     else:
