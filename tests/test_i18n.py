@@ -304,6 +304,8 @@ def test_intword_i18n(locale: str, number: int, expected_result: str) -> None:
         ("si_LK", 42, "බයිට් 42"),
         ("bn_BD", 1, "1 বাইট"),
         ("bn_BD", 42, "42 বাইট"),
+        ("te_IN", 1, "1 బైట్"),
+        ("te_IN", 42, "42 బైట్లు"),
         ("fr_FR", 42_000, "42.0 Ko"),
         ("fr_FR", 42_000_000, "42.0 Mo"),
         ("fr_FR", 42_000_000_000, "42.0 Go"),
@@ -339,6 +341,8 @@ def test_naturalsize_i18n_binary() -> None:
         ("bn_BD", 370, "1 বছর, 5 দিন"),
         ("bn_BD", 396, "1 বছর, 1 মাস"),
         ("bn_BD", 425, "1 বছর, 2 মাস"),
+        ("te_IN", 396, "1 సంవత్సరం, 1 నెల"),
+        ("te_IN", 425, "1 సంవత్సరం, 2 నెలలు"),
     ],
 )
 def test_naturaldelta_one_year_i18n(
@@ -387,6 +391,8 @@ def test_langauge_codes(locale: str, expected_result: str) -> None:
         ("es_ES", 5, "female", "5ª"),
         ("it_IT", 3, "male", "3º"),
         ("it_IT", 8, "female", "8ª"),
+        ("te_IN", 3, "male", "3వ"),
+        ("te_IN", 12, "female", "12వ"),
     ],
 )
 def test_ordinal_genders(

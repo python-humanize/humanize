@@ -1,0 +1,451 @@
+# Telugu (te_IN) translations for the humanize package.
+# This file is distributed under the same license as the humanize package.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: humanize\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-09 05:13+0530\n"
+"PO-Revision-Date: 2026-12-29 21:00+0530\n"
+"Last-Translator: MrForward\n"
+"Language-Team: Telugu\n"
+"Language: te_IN\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: src/humanize/filesize.py
+msgid "kB"
+msgstr ""
+
+#: src/humanize/filesize.py
+msgid "MB"
+msgstr ""
+
+#: src/humanize/filesize.py
+msgid "GB"
+msgstr ""
+
+#: src/humanize/filesize.py
+msgid "TB"
+msgstr ""
+
+#: src/humanize/filesize.py
+msgid "PB"
+msgstr ""
+
+#: src/humanize/filesize.py
+msgid "EB"
+msgstr ""
+
+#: src/humanize/filesize.py
+msgid "ZB"
+msgstr ""
+
+#: src/humanize/filesize.py
+msgid "YB"
+msgstr ""
+
+#: src/humanize/filesize.py
+msgid "RB"
+msgstr ""
+
+#: src/humanize/filesize.py
+msgid "QB"
+msgstr ""
+
+#: src/humanize/filesize.py
+msgid "KiB"
+msgstr ""
+
+#: src/humanize/filesize.py
+msgid "MiB"
+msgstr ""
+
+#: src/humanize/filesize.py
+msgid "GiB"
+msgstr ""
+
+#: src/humanize/filesize.py
+msgid "TiB"
+msgstr ""
+
+#: src/humanize/filesize.py
+msgid "PiB"
+msgstr ""
+
+#: src/humanize/filesize.py
+msgid "EiB"
+msgstr ""
+
+#: src/humanize/filesize.py
+msgid "ZiB"
+msgstr ""
+
+#: src/humanize/filesize.py
+msgid "YiB"
+msgstr ""
+
+#: src/humanize/filesize.py
+msgid "RiB"
+msgstr ""
+
+#: src/humanize/filesize.py
+msgid "QiB"
+msgstr ""
+
+#: src/humanize/filesize.py
+#, python-format
+msgid "%d Byte"
+msgstr "%d బైట్"
+
+#: src/humanize/filesize.py
+#, python-format
+msgid "%d Bytes"
+msgstr "%d బైట్లు"
+
+#: src/humanize/number.py
+msgctxt "0 (male)"
+msgid "th"
+msgstr "వ"
+
+#: src/humanize/number.py
+msgctxt "1 (male)"
+msgid "st"
+msgstr "వ"
+
+#: src/humanize/number.py
+msgctxt "2 (male)"
+msgid "nd"
+msgstr "వ"
+
+#: src/humanize/number.py
+msgctxt "3 (male)"
+msgid "rd"
+msgstr "వ"
+
+#: src/humanize/number.py
+msgctxt "4 (male)"
+msgid "th"
+msgstr "వ"
+
+#: src/humanize/number.py
+msgctxt "5 (male)"
+msgid "th"
+msgstr "వ"
+
+#: src/humanize/number.py
+msgctxt "6 (male)"
+msgid "th"
+msgstr "వ"
+
+#: src/humanize/number.py
+msgctxt "7 (male)"
+msgid "th"
+msgstr "వ"
+
+#: src/humanize/number.py
+msgctxt "8 (male)"
+msgid "th"
+msgstr "వ"
+
+#: src/humanize/number.py
+msgctxt "9 (male)"
+msgid "th"
+msgstr "వ"
+
+#: src/humanize/number.py
+msgctxt "0 (female)"
+msgid "th"
+msgstr "వ"
+
+#: src/humanize/number.py
+msgctxt "1 (female)"
+msgid "st"
+msgstr "వ"
+
+#: src/humanize/number.py
+msgctxt "2 (female)"
+msgid "nd"
+msgstr "వ"
+
+#: src/humanize/number.py
+msgctxt "3 (female)"
+msgid "rd"
+msgstr "వ"
+
+#: src/humanize/number.py
+msgctxt "4 (female)"
+msgid "th"
+msgstr "వ"
+
+#: src/humanize/number.py
+msgctxt "5 (female)"
+msgid "th"
+msgstr "వ"
+
+#: src/humanize/number.py
+msgctxt "6 (female)"
+msgid "th"
+msgstr "వ"
+
+#: src/humanize/number.py
+msgctxt "7 (female)"
+msgid "th"
+msgstr "వ"
+
+#: src/humanize/number.py
+msgctxt "8 (female)"
+msgid "th"
+msgstr "వ"
+
+#: src/humanize/number.py
+msgctxt "9 (female)"
+msgid "th"
+msgstr "వ"
+
+#: src/humanize/number.py
+msgid "zero"
+msgstr "సున్నా"
+
+#: src/humanize/number.py
+msgid "one"
+msgstr "ఒకటి"
+
+#: src/humanize/number.py
+msgid "two"
+msgstr "రెండు"
+
+#: src/humanize/number.py
+msgid "three"
+msgstr "మూడు"
+
+#: src/humanize/number.py
+msgid "four"
+msgstr "నాలుగు"
+
+#: src/humanize/number.py
+msgid "five"
+msgstr "ఐదు"
+
+#: src/humanize/number.py
+msgid "six"
+msgstr "ఆరు"
+
+#: src/humanize/number.py
+msgid "seven"
+msgstr "ఏడు"
+
+#: src/humanize/number.py
+msgid "eight"
+msgstr "ఎనిమిది"
+
+#: src/humanize/number.py
+msgid "nine"
+msgstr "తొమ్మిది"
+
+#: src/humanize/number.py
+msgid "thousand"
+msgid_plural "thousand"
+msgstr[0] "వేలు"
+msgstr[1] "వేలు"
+
+#: src/humanize/number.py
+msgid "million"
+msgid_plural "million"
+msgstr[0] "మిలియన్"
+msgstr[1] "మిలియన్"
+
+#: src/humanize/number.py
+msgid "billion"
+msgid_plural "billion"
+msgstr[0] "బిలియన్"
+msgstr[1] "బిలియన్"
+
+#: src/humanize/number.py
+msgid "trillion"
+msgid_plural "trillion"
+msgstr[0] "ట్రిలియన్"
+msgstr[1] "ట్రిలియన్"
+
+#: src/humanize/number.py
+msgid "quadrillion"
+msgid_plural "quadrillion"
+msgstr[0] "క్వాడ్రిలియన్"
+msgstr[1] "క్వాడ్రిలియన్"
+
+#: src/humanize/number.py
+msgid "quintillion"
+msgid_plural "quintillion"
+msgstr[0] "క్వింటిలియన్"
+msgstr[1] "క్వింటిలియన్"
+
+#: src/humanize/number.py
+msgid "sextillion"
+msgid_plural "sextillion"
+msgstr[0] "సెక్స్టిలియన్"
+msgstr[1] "సెక్స్టిలియన్"
+
+#: src/humanize/number.py
+msgid "septillion"
+msgid_plural "septillion"
+msgstr[0] "సెప్టిలియన్"
+msgstr[1] "సెప్టిలియన్"
+
+#: src/humanize/number.py
+msgid "octillion"
+msgid_plural "octillion"
+msgstr[0] "ఆక్టిలియన్"
+msgstr[1] "ఆక్టిలియన్"
+
+#: src/humanize/number.py
+msgid "nonillion"
+msgid_plural "nonillion"
+msgstr[0] "నోనిలియన్"
+msgstr[1] "నోనిలియన్"
+
+#: src/humanize/number.py
+msgid "decillion"
+msgid_plural "decillion"
+msgstr[0] "డెసిలియన్"
+msgstr[1] "డెసిలియన్"
+
+#: src/humanize/number.py
+msgid "googol"
+msgid_plural "googol"
+msgstr[0] "గూగోల్"
+msgstr[1] "గూగోల్"
+
+#: src/humanize/time.py
+#, python-format
+msgid "%d microsecond"
+msgid_plural "%d microseconds"
+msgstr[0] "%d మైక్రోసెకను"
+msgstr[1] "%d మైక్రోసెకన్లు"
+
+#: src/humanize/time.py
+#, python-format
+msgid "%d millisecond"
+msgid_plural "%d milliseconds"
+msgstr[0] "%d మిల్లీసెకను"
+msgstr[1] "%d మిల్లీసెకన్లు"
+
+#: src/humanize/time.py
+msgid "a moment"
+msgstr "ఒక్క క్షణం"
+
+#: src/humanize/time.py
+msgid "a second"
+msgstr "ఒక సెకను"
+
+#: src/humanize/time.py
+#, python-format
+msgid "%d second"
+msgid_plural "%d seconds"
+msgstr[0] "%d సెకను"
+msgstr[1] "%d సెకన్లు"
+
+#: src/humanize/time.py
+msgid "a minute"
+msgstr "ఒక నిమిషం"
+
+#: src/humanize/time.py
+msgid "an hour"
+msgstr "ఒక గంట"
+
+#: src/humanize/time.py
+#, python-format
+msgid "%d minute"
+msgid_plural "%d minutes"
+msgstr[0] "%d నిమిషం"
+msgstr[1] "%d నిమిషాలు"
+
+#: src/humanize/time.py
+msgid "a day"
+msgstr "ఒక రోజు"
+
+#: src/humanize/time.py
+#, python-format
+msgid "%d hour"
+msgid_plural "%d hours"
+msgstr[0] "%d గంట"
+msgstr[1] "%d గంటలు"
+
+#: src/humanize/time.py
+#, python-format
+msgid "%d day"
+msgid_plural "%d days"
+msgstr[0] "%d రోజు"
+msgstr[1] "%d రోజులు"
+
+#: src/humanize/time.py
+msgid "a month"
+msgstr "ఒక నెల"
+
+#: src/humanize/time.py
+msgid "a year"
+msgstr "ఒక సంవత్సరం"
+
+#: src/humanize/time.py
+#, python-format
+msgid "%d month"
+msgid_plural "%d months"
+msgstr[0] "%d నెల"
+msgstr[1] "%d నెలలు"
+
+#: src/humanize/time.py
+#, python-format
+msgid "1 year, %d day"
+msgid_plural "1 year, %d days"
+msgstr[0] "1 సంవత్సరం, %d రోజు"
+msgstr[1] "1 సంవత్సరం, %d రోజులు"
+
+#: src/humanize/time.py
+msgid "1 year, 1 month"
+msgstr "1 సంవత్సరం, 1 నెల"
+
+#: src/humanize/time.py
+#, python-format
+msgid "%d year"
+msgid_plural "%d years"
+msgstr[0] "%d సంవత్సరం"
+msgstr[1] "%d సంవత్సరాలు"
+
+#: src/humanize/time.py
+#, python-format
+msgid "1 year, %d month"
+msgid_plural "1 year, %d months"
+msgstr[0] "1 సంవత్సరం, %d నెల"
+msgstr[1] "1 సంవత్సరం, %d నెలలు"
+
+#: src/humanize/time.py
+#, python-format
+msgid "%s from now"
+msgstr "%s తర్వాత"
+
+#: src/humanize/time.py
+#, python-format
+msgid "%s ago"
+msgstr "%s క్రితం"
+
+#: src/humanize/time.py
+msgid "now"
+msgstr "ఇప్పుడు"
+
+#: src/humanize/time.py
+msgid "today"
+msgstr "ఈరోజు"
+
+#: src/humanize/time.py
+msgid "tomorrow"
+msgstr "రేపు"
+
+#: src/humanize/time.py
+msgid "yesterday"
+msgstr "నిన్న"
+
+#: src/humanize/time.py
+#, python-format
+msgid "%s and %s"
+msgstr "%s మరియు %s"
