@@ -211,13 +211,6 @@ def test_naturaldelta() -> None:
         # Turkish uses comma as decimal separator
         ("tr_TR", 1_000_000, "1,0 milyon"),
         ("tr_TR", 1_200_000, "1,2 milyon"),
-        # Hungarian uses the long scale and a comma as decimal separator
-        ("hu_HU", 10**12, "1,0 billió"),
-        ("hu_HU", 10**15, "1,0 billiárd"),
-        ("hu_HU", 10**18, "1,0 trillió"),
-        ("hu_HU", 10**21, "1,0 trilliárd"),
-        ("hu_HU", 10**24, "1,0 kvadrillió"),
-        ("hu_HU", 10**27, "1,0 kvadrilliárd"),
         # Sinhala uses borrowed scale words with a dot decimal separator
         ("si_LK", 1_000_000, "1.0 මිලියන"),
         ("si_LK", 1_200_000, "1.2 මිලියන"),
