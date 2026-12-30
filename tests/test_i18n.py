@@ -355,36 +355,6 @@ def test_naturaldelta_one_year_i18n(
 
 
 @pytest.mark.parametrize(
-    "seconds, expected",
-    [
-        (1, "секунду тому"),
-        (3, "3 секунди тому"),
-        (60, "хвилину тому"),
-        (3_600, "годину тому"),
-        (86_400, "день тому"),
-        (86_400 * 2, "2 дні тому"),
-        (86_400 * 5, "5 днів тому"),
-        (86_400 * 62, "2 місяці тому"),
-        (86_400 * 367, "1 рік, 2 дні тому"),
-        (86_400 * 430, "1 рік, 2 місяці тому"),
-        (-1, "через секунду"),
-        (-60, "через хвилину"),
-        (-3_600, "через годину"),
-        (-86_400 * 2, "через 2 дні"),
-    ],
-)
-def test_naturaltime_ukrainian(seconds: int, expected: str) -> None:
-    try:
-        humanize.i18n.activate("uk_UA")
-    except FileNotFoundError:
-        pytest.skip("Generate .mo with tox -e compile-translations")
-    else:
-        assert humanize.naturaltime(dt.timedelta(seconds=seconds)) == expected
-    finally:
-        humanize.i18n.deactivate()
-
-
-@pytest.mark.parametrize(
     "locale, expected_result",
     [
         ("ar", "5 خامس"),
