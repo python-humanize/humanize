@@ -38,6 +38,12 @@ def test_ordinal(test_input: str, expected: str) -> None:
     assert humanize.ordinal(test_input) == expected
 
 
+def test_intcomma_exponent_string_without_decimal_point():
+    assert humanize.intcomma("1e3", 2) == "1,000.00"
+    assert humanize.intcomma("1E3") == "1,000"
+    assert humanize.intcomma("-2.5e2", 1) == "-250.0"
+
+
 @pytest.mark.parametrize(
     "test_args, expected",
     [
