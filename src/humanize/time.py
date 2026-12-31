@@ -614,21 +614,28 @@ def precisedelta(
         usecs, 1000, MILLISECONDS, min_unit, suppress_set, format
     )
 
-    # Due to rounding, it could be that a unit is high enough to be promoted to a higher
-    # unit. Example: 59.9 minutes was rounded to 60 minutes, and thus it should become 0
-    # minutes and one hour more.
-    if msecs >= 1_000 and SECONDS not in suppress_set:
-        msecs -= 1_000
-        secs += 1
-    if secs >= 60 and MINUTES not in suppress_set:
-        secs -= 60
-        minutes += 1
-    if minutes >= 60 and HOURS not in suppress_set:
-        minutes -= 60
-        hours += 1
-    if hours >= 24 and DAYS not in suppress_set:
-        hours -= 24
-        days += 1
+    # Carry rounding across suppressed units. For example, when minutes are
+    # hidden, 3600 rounded seconds must carry directly into an hour.
+    amounts = {
+        MILLISECONDS: msecs,
+        SECONDS: secs,
+        MINUTES: minutes,
+        HOURS: hours,
+        DAYS: days,
+    }
+    lower = MILLISECONDS
+    threshold = 1
+    for upper, factor in ((SECONDS, 1000), (MINUTES, 60), (HOURS, 60), (DAYS, 24)):
+        threshold *= factor
+        if upper in suppress_set:
+            continue
+        if amounts[lower] >= threshold:
+            amounts[lower] -= threshold
+            amounts[upper] += 1
+        lower = upper
+        threshold = 1
+    msecs, secs, minutes, hours, days = amounts.values()
+
     # When adjusting we should not deal anymore with fractional days as all rounding has
     # been already made. We promote 31 days to an extra month.
     if days >= 31 and MONTHS not in suppress_set:
