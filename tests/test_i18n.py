@@ -308,6 +308,8 @@ def test_intword_i18n(locale: str, number: int, expected_result: str) -> None:
         ("fr_FR", 42_000_000, "42.0 Mo"),
         ("fr_FR", 42_000_000_000, "42.0 Go"),
         ("fr_FR", -42_000, "-42.0 Ko"),
+        ("zh_HK", 1, "1 位元組"),
+        ("zh_HK", 42, "42 位元組"),
     ],
 )
 def test_naturalsize_i18n(locale: str, value: float, expected_result: str) -> None:
