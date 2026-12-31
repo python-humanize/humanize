@@ -1,0 +1,430 @@
+# Traditional Chinese (Taiwan) translations for humanize.
+# This file is distributed under the same license as humanize.
+# Prepared with OpenAI Codex.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: humanize\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2027-01-01 03:19+0800\n"
+"PO-Revision-Date: 2027-01-01 03:19+0800\n"
+"Last-Translator: MumuTW (OpenAI Codex)\n"
+"Language-Team: Chinese (Traditional, Taiwan)\n"
+"Language: zh_TW\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: src/humanize/filesize.py
+msgid "kB"
+msgstr ""
+
+#: src/humanize/filesize.py
+msgid "MB"
+msgstr ""
+
+#: src/humanize/filesize.py
+msgid "GB"
+msgstr ""
+
+#: src/humanize/filesize.py
+msgid "TB"
+msgstr ""
+
+#: src/humanize/filesize.py
+msgid "PB"
+msgstr ""
+
+#: src/humanize/filesize.py
+msgid "EB"
+msgstr ""
+
+#: src/humanize/filesize.py
+msgid "ZB"
+msgstr ""
+
+#: src/humanize/filesize.py
+msgid "YB"
+msgstr ""
+
+#: src/humanize/filesize.py
+msgid "RB"
+msgstr ""
+
+#: src/humanize/filesize.py
+msgid "QB"
+msgstr ""
+
+#: src/humanize/filesize.py
+msgid "KiB"
+msgstr ""
+
+#: src/humanize/filesize.py
+msgid "MiB"
+msgstr ""
+
+#: src/humanize/filesize.py
+msgid "GiB"
+msgstr ""
+
+#: src/humanize/filesize.py
+msgid "TiB"
+msgstr ""
+
+#: src/humanize/filesize.py
+msgid "PiB"
+msgstr ""
+
+#: src/humanize/filesize.py
+msgid "EiB"
+msgstr ""
+
+#: src/humanize/filesize.py
+msgid "ZiB"
+msgstr ""
+
+#: src/humanize/filesize.py
+msgid "YiB"
+msgstr ""
+
+#: src/humanize/filesize.py
+msgid "RiB"
+msgstr ""
+
+#: src/humanize/filesize.py
+msgid "QiB"
+msgstr ""
+
+#: src/humanize/filesize.py
+#, python-format
+msgid "%d Byte"
+msgstr "%d 位元組"
+
+#: src/humanize/filesize.py
+#, python-format
+msgid "%d Bytes"
+msgstr "%d 位元組"
+
+#: src/humanize/number.py
+msgctxt "0 (male)"
+msgid "th"
+msgstr ""
+
+#: src/humanize/number.py
+msgctxt "1 (male)"
+msgid "st"
+msgstr ""
+
+#: src/humanize/number.py
+msgctxt "2 (male)"
+msgid "nd"
+msgstr ""
+
+#: src/humanize/number.py
+msgctxt "3 (male)"
+msgid "rd"
+msgstr ""
+
+#: src/humanize/number.py
+msgctxt "4 (male)"
+msgid "th"
+msgstr ""
+
+#: src/humanize/number.py
+msgctxt "5 (male)"
+msgid "th"
+msgstr ""
+
+#: src/humanize/number.py
+msgctxt "6 (male)"
+msgid "th"
+msgstr ""
+
+#: src/humanize/number.py
+msgctxt "7 (male)"
+msgid "th"
+msgstr ""
+
+#: src/humanize/number.py
+msgctxt "8 (male)"
+msgid "th"
+msgstr ""
+
+#: src/humanize/number.py
+msgctxt "9 (male)"
+msgid "th"
+msgstr ""
+
+#: src/humanize/number.py
+msgctxt "0 (female)"
+msgid "th"
+msgstr ""
+
+#: src/humanize/number.py
+msgctxt "1 (female)"
+msgid "st"
+msgstr ""
+
+#: src/humanize/number.py
+msgctxt "2 (female)"
+msgid "nd"
+msgstr ""
+
+#: src/humanize/number.py
+msgctxt "3 (female)"
+msgid "rd"
+msgstr ""
+
+#: src/humanize/number.py
+msgctxt "4 (female)"
+msgid "th"
+msgstr ""
+
+#: src/humanize/number.py
+msgctxt "5 (female)"
+msgid "th"
+msgstr ""
+
+#: src/humanize/number.py
+msgctxt "6 (female)"
+msgid "th"
+msgstr ""
+
+#: src/humanize/number.py
+msgctxt "7 (female)"
+msgid "th"
+msgstr ""
+
+#: src/humanize/number.py
+msgctxt "8 (female)"
+msgid "th"
+msgstr ""
+
+#: src/humanize/number.py
+msgctxt "9 (female)"
+msgid "th"
+msgstr ""
+
+#: src/humanize/number.py
+msgid "zero"
+msgstr "零"
+
+#: src/humanize/number.py
+msgid "one"
+msgstr "一"
+
+#: src/humanize/number.py
+msgid "two"
+msgstr "二"
+
+#: src/humanize/number.py
+msgid "three"
+msgstr "三"
+
+#: src/humanize/number.py
+msgid "four"
+msgstr "四"
+
+#: src/humanize/number.py
+msgid "five"
+msgstr "五"
+
+#: src/humanize/number.py
+msgid "six"
+msgstr "六"
+
+#: src/humanize/number.py
+msgid "seven"
+msgstr "七"
+
+#: src/humanize/number.py
+msgid "eight"
+msgstr "八"
+
+#: src/humanize/number.py
+msgid "nine"
+msgstr "九"
+
+#: src/humanize/number.py
+msgid "thousand"
+msgid_plural "thousand"
+msgstr[0] "千"
+
+#: src/humanize/number.py
+msgid "million"
+msgid_plural "million"
+msgstr[0] "百萬"
+
+#: src/humanize/number.py
+msgid "billion"
+msgid_plural "billion"
+msgstr[0] "十億"
+
+#: src/humanize/number.py
+msgid "trillion"
+msgid_plural "trillion"
+msgstr[0] "兆"
+
+#: src/humanize/number.py
+msgid "quadrillion"
+msgid_plural "quadrillion"
+msgstr[0] "千兆"
+
+#: src/humanize/number.py
+msgid "quintillion"
+msgid_plural "quintillion"
+msgstr[0] "百京"
+
+#: src/humanize/number.py
+msgid "sextillion"
+msgid_plural "sextillion"
+msgstr[0] "十垓"
+
+#: src/humanize/number.py
+msgid "septillion"
+msgid_plural "septillion"
+msgstr[0] "秭"
+
+#: src/humanize/number.py
+msgid "octillion"
+msgid_plural "octillion"
+msgstr[0] "千秭"
+
+#: src/humanize/number.py
+msgid "nonillion"
+msgid_plural "nonillion"
+msgstr[0] "百穰"
+
+#: src/humanize/number.py
+msgid "decillion"
+msgid_plural "decillion"
+msgstr[0] "十溝"
+
+#: src/humanize/number.py
+msgid "googol"
+msgid_plural "googol"
+msgstr[0] "古戈爾"
+
+#: src/humanize/time.py
+#, python-format
+msgid "%d microsecond"
+msgid_plural "%d microseconds"
+msgstr[0] "%d 微秒"
+
+#: src/humanize/time.py
+#, python-format
+msgid "%d millisecond"
+msgid_plural "%d milliseconds"
+msgstr[0] "%d 毫秒"
+
+#: src/humanize/time.py
+msgid "a moment"
+msgstr "片刻"
+
+#: src/humanize/time.py
+msgid "a second"
+msgstr "1 秒"
+
+#: src/humanize/time.py
+#, python-format
+msgid "%d second"
+msgid_plural "%d seconds"
+msgstr[0] "%d 秒"
+
+#: src/humanize/time.py
+msgid "a minute"
+msgstr "1 分鐘"
+
+#: src/humanize/time.py
+msgid "an hour"
+msgstr "1 小時"
+
+#: src/humanize/time.py
+#, python-format
+msgid "%d minute"
+msgid_plural "%d minutes"
+msgstr[0] "%d 分鐘"
+
+#: src/humanize/time.py
+msgid "a day"
+msgstr "1 天"
+
+#: src/humanize/time.py
+#, python-format
+msgid "%d hour"
+msgid_plural "%d hours"
+msgstr[0] "%d 小時"
+
+#: src/humanize/time.py
+#, python-format
+msgid "%d day"
+msgid_plural "%d days"
+msgstr[0] "%d 天"
+
+#: src/humanize/time.py
+msgid "a month"
+msgstr "1 個月"
+
+#: src/humanize/time.py
+msgid "a year"
+msgstr "1 年"
+
+#: src/humanize/time.py
+#, python-format
+msgid "%d month"
+msgid_plural "%d months"
+msgstr[0] "%d 個月"
+
+#: src/humanize/time.py
+#, python-format
+msgid "1 year, %d day"
+msgid_plural "1 year, %d days"
+msgstr[0] "1 年又 %d 天"
+
+#: src/humanize/time.py
+msgid "1 year, 1 month"
+msgstr "1 年又 1 個月"
+
+#: src/humanize/time.py
+#, python-format
+msgid "%d year"
+msgid_plural "%d years"
+msgstr[0] "%d 年"
+
+#: src/humanize/time.py
+#, python-format
+msgid "1 year, %d month"
+msgid_plural "1 year, %d months"
+msgstr[0] "1 年又 %d 個月"
+
+#: src/humanize/time.py
+#, python-format
+msgid "%s from now"
+msgstr "%s後"
+
+#: src/humanize/time.py
+#, python-format
+msgid "%s ago"
+msgstr "%s前"
+
+#: src/humanize/time.py
+msgid "now"
+msgstr "現在"
+
+#: src/humanize/time.py
+msgid "today"
+msgstr "今天"
+
+#: src/humanize/time.py
+msgid "tomorrow"
+msgstr "明天"
+
+#: src/humanize/time.py
+msgid "yesterday"
+msgstr "昨天"
+
+#: src/humanize/time.py
+#, python-format
+msgid "%s and %s"
+msgstr "%s又 %s"

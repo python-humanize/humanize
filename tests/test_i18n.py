@@ -132,6 +132,27 @@ def test_naturaltime_persian(seconds: int, expected: str) -> None:
         humanize.deactivate()
 
 
+def test_traditional_chinese_taiwan() -> None:
+    if not any(LOCALE_DIR.glob("*/LC_MESSAGES/humanize.mo")):
+        pytest.skip("Generate .mo with tox -e compile-translations")
+
+    try:
+        humanize.activate("zh_TW")
+        assert humanize.naturaltime(NOW, when=NOW) == "現在"
+        assert (
+            humanize.naturaltime(NOW - dt.timedelta(minutes=3), when=NOW) == "3 分鐘前"
+        )
+        assert humanize.naturaltime(NOW + dt.timedelta(days=1), when=NOW) == "1 天後"
+        assert humanize.naturaldelta(dt.timedelta(days=61)) == "2 個月"
+        assert humanize.precisedelta(67) == "1 分鐘又 7 秒"
+        assert humanize.naturalsize(1) == "1 位元組"
+        assert humanize.naturalsize(42) == "42 位元組"
+        assert humanize.intword(10**12) == "1.0 兆"
+        assert humanize.intword(2 * 10**15) == "2.0 千兆"
+    finally:
+        humanize.deactivate()
+
+
 def test_intcomma() -> None:
     number = 10_000_000
 
