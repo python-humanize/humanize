@@ -132,6 +132,27 @@ def test_naturaltime_persian(seconds: int, expected: str) -> None:
         humanize.deactivate()
 
 
+@pytest.mark.parametrize(
+    "seconds, expected",
+    [
+        (-60, "გავიდა ერთი წუთი"),
+        (-3, "გავიდა 3 წამი"),
+        (0, "ახლა"),
+        (3, "დარჩა 3 წამი"),
+        (60, "დარჩა ერთი წუთი"),
+    ],
+)
+def test_naturaltime_georgian(seconds: int, expected: str) -> None:
+    try:
+        humanize.activate("ka_GE")
+        value = NOW + dt.timedelta(seconds=seconds)
+        assert humanize.naturaltime(value, when=NOW) == expected
+    except FileNotFoundError:
+        pytest.skip("Generate .mo with tox -e compile-translations")
+    finally:
+        humanize.deactivate()
+
+
 def test_intcomma() -> None:
     number = 10_000_000
 
