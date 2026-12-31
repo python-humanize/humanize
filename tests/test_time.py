@@ -35,13 +35,14 @@ with freeze_time(FROZEN_DATE):
 
 
 class FakeDate:
-    def __init__(self, year: int, month: int, day: int) -> None:
+    def __init__(self, year: float, month: int, day: int) -> None:
         self.year, self.month, self.day = year, month, day
 
     def __str__(self) -> str:
         return f"{self.year}-{self.month}-{self.day}"
 
 
+TYPE_ERROR_TEST = FakeDate(float("nan"), 2, 2)
 VALUE_ERROR_TEST = FakeDate(290149024, 2, 2)
 OVERFLOW_ERROR_TEST = FakeDate(120390192341, 2, 2)
 
@@ -274,6 +275,7 @@ def test_naturaltime_nomonths(
         ([dt.date(1982, 6, 27), "%Y.%m.%d"], "1982.06.27"),
         ([None], "None"),
         (["Not a date at all."], "Not a date at all."),
+        ([TYPE_ERROR_TEST], str(TYPE_ERROR_TEST)),
         ([VALUE_ERROR_TEST], str(VALUE_ERROR_TEST)),
         ([OVERFLOW_ERROR_TEST], str(OVERFLOW_ERROR_TEST)),
     ],
@@ -293,6 +295,7 @@ def test_naturalday(test_args: list[typing.Any], expected: str) -> None:
         (dt.date(1982, 6, 27), "Jun 27 1982"),
         (None, "None"),
         ("Not a date at all.", "Not a date at all."),
+        (TYPE_ERROR_TEST, str(TYPE_ERROR_TEST)),
         (VALUE_ERROR_TEST, str(VALUE_ERROR_TEST)),
         (OVERFLOW_ERROR_TEST, str(OVERFLOW_ERROR_TEST)),
         (dt.date(2009, 2, 2), "Feb 02 2009"),
