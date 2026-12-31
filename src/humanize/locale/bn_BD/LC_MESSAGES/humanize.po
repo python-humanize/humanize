@@ -426,12 +426,12 @@ msgstr[1] "1 বছর, %d মাস"
 #: src/humanize/time.py
 #, python-format
 msgid "%s from now"
-msgstr "আজ থেকে %s সময় পরে"
+msgstr "%s পরে"
 
 #: src/humanize/time.py
 #, python-format
 msgid "%s ago"
-msgstr "%s সময় আগে"
+msgstr "%s আগে"
 
 #: src/humanize/time.py
 msgid "now"

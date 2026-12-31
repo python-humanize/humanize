@@ -93,7 +93,9 @@ def test_i18n() -> None:
         assert humanize.precisedelta(one_min_three_seconds) == "විනාඩි 1යි තත්පර 7ක්"
 
         humanize.i18n.activate("bn_BD")
-        assert humanize.naturaltime(three_seconds) == "3 সেকেন্ড সময় আগে"
+        assert humanize.naturaltime(three_seconds) == "3 সেকেন্ড আগে"
+        in_three_seconds = NOW + dt.timedelta(seconds=3)
+        assert humanize.naturaltime(in_three_seconds, when=NOW) == "3 সেকেন্ড পরে"
         assert humanize.precisedelta(one_min_three_seconds) == "1 মিনিট আর 7 সেকেন্ড"
 
         humanize.i18n.activate("tr_TR")
