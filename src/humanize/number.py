@@ -184,10 +184,11 @@ def intcomma(value: NumberOrString, ndigits: int | None = None) -> str:
             value = value.replace(thousands_sep, "").replace(decimal_sep, ".")
             if not math.isfinite(float(value)):
                 return _format_not_finite(float(value))
-            if "." in value:
-                value = float(value)
-            else:
+            try:
                 value = int(value)
+            except ValueError:
+                # a string like "1e3" is not an integer literal but is still a number
+                value = float(value)
         elif not isinstance(value, int):
             if not math.isfinite(float(value)):
                 return _format_not_finite(float(value))
