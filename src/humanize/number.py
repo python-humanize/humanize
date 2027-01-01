@@ -8,7 +8,7 @@ import bisect
 
 from .i18n import _gettext as _
 from .i18n import _gettext_noop as N_
-from .i18n import _ngettext, decimal_separator, thousands_separator
+from .i18n import _ngettext, decimal_separator, get_translation, thousands_separator
 from .i18n import _ngettext_noop as NS_
 from .i18n import _pgettext as P_
 from .i18n import _pgettext_noop as PS_
@@ -138,7 +138,11 @@ def ordinal(value: NumberOrString, gender: str = "male") -> str:
         return str(value)
     gender = "male" if gender == "male" else "female"
     digit = 0 if value % 100 in (11, 12, 13) else value % 10
-    return f"{value}{P_(*_ORDINAL_SUFFIXES[gender][digit])}"
+    marker = P_(*_ORDINAL_SUFFIXES[gender][digit])
+    # Use the resolved catalog so locale aliases follow the same word order.
+    if get_translation().info().get("language") in {"zh_CN", "zh_HK"}:
+        return f"{marker}{value}"
+    return f"{value}{marker}"
 
 
 def intcomma(value: NumberOrString, ndigits: int | None = None) -> str:
