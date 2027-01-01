@@ -168,6 +168,28 @@ def test_intcomma() -> None:
         assert humanize.intcomma(number) == "10,000,000"
 
 
+@pytest.mark.parametrize(
+    "locale, days, expected",
+    [
+        ("zh_CN", 31, "1个月"),
+        ("zh_CN", 61, "2个月"),
+        ("zh_CN", 396, "1年又1个月"),
+        ("zh_CN", 426, "1年又2个月"),
+        ("zh_HK", 31, "1 個月"),
+        ("zh_HK", 61, "2 個月"),
+    ],
+)
+def test_chinese_month_durations(locale: str, days: int, expected: str) -> None:
+    try:
+        humanize.activate(locale)
+    except FileNotFoundError:
+        pytest.skip("Generate .mo with tox -e compile-translations")
+    try:
+        assert humanize.naturaldelta(dt.timedelta(days=days)) == expected
+    finally:
+        humanize.deactivate()
+
+
 def test_naturaldelta() -> None:
     seconds = 1234 * 365 * 24 * 60 * 60
 
