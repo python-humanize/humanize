@@ -15,7 +15,15 @@ __all__ = ["activate", "deactivate", "decimal_separator", "thousands_separator"]
 _TRANSLATIONS: dict[str | None, gettext_module.NullTranslations] = {
     None: gettext_module.NullTranslations()
 }
-_CURRENT = local()
+
+
+class _CurrentLocale(local):
+    """Avoid repeated attribute misses in threads that never activate a locale."""
+
+    locale: str | None = None
+
+
+_CURRENT = _CurrentLocale()
 
 
 # Mapping of locale to thousands separator
