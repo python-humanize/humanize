@@ -87,6 +87,10 @@ def naturalsize(
     else:
         suffix = suffixes["decimal"]
 
+    if isinstance(value, bool):
+        # bool subclasses int, so `naturalsize(True)` silently said "1 Byte".
+        msg = f"expected a number of bytes, got {type(value).__name__}"
+        raise TypeError(msg)
     base = 1024 if (gnu or binary) else 1000
     bytes_ = float(value)
     abs_bytes = abs(bytes_)

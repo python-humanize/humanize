@@ -78,6 +78,17 @@ _APNUMBER_WORDS = (
 )
 
 
+def _reject_bool(value: object) -> None:
+    """A bool is not a number, even though it subclasses int (#556).
+
+    Silently formatting ``True`` as ``1`` hides a real bug in the caller, so
+    every numeric humanizer refuses it the same way.
+    """
+    if isinstance(value, bool):
+        msg = f"expected a number or numeric string, got {type(value).__name__}"
+        raise TypeError(msg)
+
+
 def _format_not_finite(value: float) -> str:
     """Utility function to handle infinite and nan cases."""
     import math
@@ -128,14 +139,19 @@ def ordinal(value: NumberOrString, gender: str = "male") -> str:
     Returns:
         str: Ordinal string.
     """
+    _reject_bool(value)
     import math
 
     try:
+        # OverflowError: an int beyond the float range is finite by definition,
+        # so only a real float/str needs the non-finite check (#419).
         if not math.isfinite(float(value)):
             return _format_not_finite(float(value))
         value = int(value)
     except (TypeError, ValueError):
         return str(value)
+    except OverflowError:
+        value = int(value)
     gender = "male" if gender == "male" else "female"
     digit = 0 if value % 100 in (11, 12, 13) else value % 10
     return f"{value}{P_(*_ORDINAL_SUFFIXES[gender][digit])}"
@@ -175,6 +191,7 @@ def intcomma(value: NumberOrString, ndigits: int | None = None) -> str:
     Returns:
         str: String containing commas every three digits.
     """
+    _reject_bool(value)
     import math
 
     thousands_sep = thousands_separator()
@@ -256,14 +273,19 @@ def intword(value: NumberOrString, format: str = "%.1f") -> str:
         str: Friendly text representation as a string, unless the value passed could not
             be coaxed into an `int`.
     """
+    _reject_bool(value)
     import math
 
     try:
+        # OverflowError: an int beyond the float range is finite by definition,
+        # so only a real float/str needs the non-finite check (#419).
         if not math.isfinite(float(value)):
             return _format_not_finite(float(value))
         value = int(value)
     except (TypeError, ValueError):
         return str(value)
+    except OverflowError:
+        value = int(value)
 
     if value < 0:
         value *= -1
@@ -327,6 +349,7 @@ def apnumber(value: NumberOrString) -> str:
             returns a string unless the value was not `int`-able, then `str(value)`
             is returned.
     """
+    _reject_bool(value)
     import math
 
     try:
@@ -379,6 +402,7 @@ def fractional(value: NumberOrString) -> str:
     Returns:
         str: Fractional number as a string.
     """
+    _reject_bool(value)
     import math
 
     try:
@@ -442,6 +466,7 @@ def scientific(value: NumberOrString, precision: int = 2) -> str:
     Returns:
         str: Number in scientific notation z.wq x 10ⁿ.
     """
+    _reject_bool(value)
     import math
 
     try:
@@ -580,6 +605,7 @@ def metric(value: float, unit: str = "", precision: int = 3) -> str:
     Returns:
         str:
     """
+    _reject_bool(value)
     import math
 
     if not math.isfinite(value):
