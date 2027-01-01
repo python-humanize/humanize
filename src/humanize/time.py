@@ -300,12 +300,10 @@ def naturaltime(
         future = date > now
 
     ago = _("%s from now") if future else _("%s ago")
-    delta = naturaldelta(delta, months, minimum_unit)
-
-    if delta == _("a moment"):
+    if minimum_unit.upper() == "SECONDS" and delta < dt.timedelta(seconds=1):
         return _("now")
 
-    return str(ago % delta)
+    return str(ago % naturaldelta(delta, months, minimum_unit))
 
 
 def _convert_aware_datetime(

@@ -97,6 +97,9 @@ def test_i18n() -> None:
         assert humanize.precisedelta(one_min_three_seconds) == "1 মিনিট আর 7 সেকেন্ড"
 
         humanize.i18n.activate("tr_TR")
+        assert humanize.naturaltime(0) == "şimdi"
+        assert humanize.naturaltime(1) == "bir saniye önce"
+        assert humanize.naturaltime(1, future=True) == "bir saniye sonra"
         assert humanize.naturaltime(three_seconds) == "3 saniye önce"
         in_three_days = NOW + dt.timedelta(days=3)
         assert humanize.naturaltime(in_three_days, when=NOW) == "3 gün sonra"
