@@ -334,6 +334,12 @@ def test_clamp(test_args: list[typing.Any], expected: str) -> None:
         ([2.596e32, "F"], "260 QF"),
         ([1e50], "1.00 x 10⁵⁰"),
         ([1e-50], "1.00 x 10⁻⁵⁰"),
+        # The scientific-notation fallback has to space the unit the same way
+        # the SI-prefix path does, and leave the angle and prime symbols tight.
+        ([1e50, "V"], "1.00 x 10⁵⁰ V"),
+        ([1e-50, "V"], "1.00 x 10⁻⁵⁰ V"),
+        ([1e50, "°"], "1.00 x 10⁵⁰°"),
+        ([1e50, "′"], "1.00 x 10⁵⁰′"),
         ([-1500, "V"], "-1.50 kV"),
         ([0.12], "120 m"),
         ([0.012], "12.0 m"),
