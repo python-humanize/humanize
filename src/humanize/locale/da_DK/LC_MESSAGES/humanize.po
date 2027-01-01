@@ -340,7 +340,7 @@ msgstr "et øjeblik"
 
 #: src/humanize/time.py
 msgid "a second"
-msgstr "en anden"
+msgstr "et sekund"
 
 #: src/humanize/time.py
 #, python-format
@@ -351,7 +351,7 @@ msgstr[1] "%d sekunder"
 
 #: src/humanize/time.py
 msgid "a minute"
-msgstr "en minut"
+msgstr "et minut"
 
 #: src/humanize/time.py
 msgid "an hour"

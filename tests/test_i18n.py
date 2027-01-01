@@ -168,6 +168,20 @@ def test_intcomma() -> None:
         assert humanize.intcomma(number) == "10,000,000"
 
 
+@pytest.mark.parametrize(
+    "seconds, expected",
+    [(1, "et sekund"), (60, "et minut")],
+)
+def test_naturaldelta_danish(seconds: int, expected: str) -> None:
+    try:
+        humanize.activate("da_DK")
+        assert humanize.naturaldelta(seconds) == expected
+    except FileNotFoundError:
+        pytest.skip("Generate .mo with tox -e compile-translations")
+    finally:
+        humanize.deactivate()
+
+
 def test_naturaldelta() -> None:
     seconds = 1234 * 365 * 24 * 60 * 60
 
