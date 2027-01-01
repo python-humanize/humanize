@@ -168,6 +168,23 @@ def test_intcomma() -> None:
         assert humanize.intcomma(number) == "10,000,000"
 
 
+def test_metric_and_scientific_decimal_separator() -> None:
+    try:
+        humanize.activate("de_DE")
+    except FileNotFoundError:
+        pytest.skip("Generate .mo with tox -e compile-translations")
+
+    try:
+        assert humanize.metric(1250, "m") == "1,25 km"
+        assert humanize.scientific(-0.125) == "-1,25 x 10⁻¹"
+        assert humanize.metric(1.25e40) == "1,25 x 10⁴⁰"
+    finally:
+        humanize.deactivate()
+
+    assert humanize.metric(1250, "m") == "1.25 km"
+    assert humanize.scientific(-0.125) == "-1.25 x 10⁻¹"
+
+
 def test_naturaldelta() -> None:
     seconds = 1234 * 365 * 24 * 60 * 60
 
