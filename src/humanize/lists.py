@@ -37,4 +37,5 @@ def natural_list(items: Iterable[Any]) -> str:
     elif len(item_list) == 2:
         return f"{item_list[0]} and {item_list[1]}"
     else:
-        return ", ".join(item_list[:-1]) + f" and {item_list[-1]}"
+        last = item_list.pop()
+        return ", ".join(item_list) + f" and {last}"
