@@ -882,3 +882,46 @@ def test_time_unit() -> None:
 )
 def test_rounding_by_fmt(fmt: str, value: float, expected: float) -> None:
     assert time._rounding_by_fmt(fmt, value) == pytest.approx(expected)
+
+
+@pytest.mark.parametrize(
+    "test_input, expected",
+    [
+        (dt.timedelta(seconds=2), "ثانيتين"),
+        (dt.timedelta(minutes=2), "دقيقتين"),
+        (dt.timedelta(hours=2), "ساعتين"),
+        (dt.timedelta(days=2), "يومين"),
+        (dt.timedelta(days=61), "شهرين"),
+        (dt.timedelta(days=730), "سنتين"),
+    ],
+)
+def test_naturaldelta_arabic_dual(test_input: dt.timedelta, expected: str) -> None:
+    # Arabic has a dual form which already means "two of something", so the
+    # number must not be prepended to it.
+    try:
+        humanize.activate("ar")
+        assert humanize.naturaldelta(test_input) == expected
+    except FileNotFoundError:
+        pytest.skip("Generate .mo with tox -e compile-translations")
+    finally:
+        humanize.deactivate()
+
+
+def test_naturaltime_arabic_dual() -> None:
+    try:
+        humanize.activate("ar")
+        assert humanize.naturaltime(NOW - dt.timedelta(seconds=2), when=NOW) == (
+            "قبل ثانيتين"
+        )
+        assert humanize.naturaltime(NOW - dt.timedelta(days=2), when=NOW) == (
+            "قبل يومين"
+        )
+        # Forms that do carry a placeholder still get the number.
+        assert humanize.naturaltime(NOW - dt.timedelta(seconds=3), when=NOW) == (
+            "قبل 3 ثوانٍ"
+        )
+        assert humanize.precisedelta(dt.timedelta(hours=2)) == "ساعتين"
+    except FileNotFoundError:
+        pytest.skip("Generate .mo with tox -e compile-translations")
+    finally:
+        humanize.deactivate()

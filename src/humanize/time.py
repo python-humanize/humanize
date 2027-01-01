@@ -7,6 +7,7 @@ from __future__ import annotations
 
 __lazy_modules__ = {"humanize.i18n", "humanize.number"}
 
+import re
 from enum import Enum
 from functools import total_ordering
 
@@ -27,6 +28,19 @@ __all__ = [
     "naturaltime",
     "precisedelta",
 ]
+
+_NUMBER_PLACEHOLDER = re.compile(r"%(?!%)")
+
+
+def _format_plural(form: str, value: float | str) -> str:
+    """Interpolate the number into a translated plural form.
+
+    A plural form does not always contain the number: Arabic has a dual form,
+    where "ثانيتين" already means "two seconds", so prefixing it with the
+    number would read "2 two seconds". Forms without a placeholder are
+    returned as they are.
+    """
+    return form % value if _NUMBER_PLACEHOLDER.search(form) else form
 
 
 @total_ordering
@@ -172,18 +186,18 @@ def naturaldelta(
     if years == 0 and days < 1:
         if delta.seconds == 0:
             if min_unit == Unit.MICROSECONDS and delta.microseconds < 1000:
-                return (
-                    _ngettext("%d microsecond", "%d microseconds", delta.microseconds)
-                    % delta.microseconds
+                return _format_plural(
+                    _ngettext("%d microsecond", "%d microseconds", delta.microseconds),
+                    delta.microseconds,
                 )
 
             if min_unit == Unit.MILLISECONDS or (
                 min_unit == Unit.MICROSECONDS and 1000 <= delta.microseconds < 1_000_000
             ):
                 milliseconds = delta.microseconds / 1000
-                return (
-                    _ngettext("%d millisecond", "%d milliseconds", int(milliseconds))
-                    % milliseconds
+                return _format_plural(
+                    _ngettext("%d millisecond", "%d milliseconds", int(milliseconds)),
+                    milliseconds,
                 )
             return _("a moment")
 
@@ -191,7 +205,9 @@ def naturaldelta(
             return _("a second")
 
         if delta.seconds < 60:
-            return _ngettext("%d second", "%d seconds", delta.seconds) % delta.seconds
+            return _format_plural(
+                _ngettext("%d second", "%d seconds", delta.seconds), delta.seconds
+            )
 
         if 60 <= delta.seconds < 3600:
             minutes = round(delta.seconds / 60)
@@ -201,7 +217,9 @@ def naturaldelta(
             if minutes == 60:
                 return _("an hour")
 
-            return _ngettext("%d minute", "%d minutes", minutes) % minutes
+            return _format_plural(
+                _ngettext("%d minute", "%d minutes", minutes), minutes
+            )
 
         if 3600 <= delta.seconds:
             hours = round(delta.seconds / 3600)
@@ -211,17 +229,17 @@ def naturaldelta(
             if hours == 24:
                 return _("a day")
 
-            return _ngettext("%d hour", "%d hours", hours) % hours
+            return _format_plural(_ngettext("%d hour", "%d hours", hours), hours)
 
     elif years == 0:
         if days == 1:
             return _("a day")
 
         if not use_months:
-            return _ngettext("%d day", "%d days", days) % days
+            return _format_plural(_ngettext("%d day", "%d days", days), days)
 
         if num_months == 0:
-            return _ngettext("%d day", "%d days", days) % days
+            return _format_plural(_ngettext("%d day", "%d days", days), days)
 
         if num_months == 1:
             return _("a month")
@@ -229,14 +247,18 @@ def naturaldelta(
         if num_months == 12:
             return _("a year")
 
-        return _ngettext("%d month", "%d months", num_months) % num_months
+        return _format_plural(
+            _ngettext("%d month", "%d months", num_months), num_months
+        )
 
     elif years == 1:
         if num_months == 0 and days == 0:
             return _("a year")
 
         if num_months == 0:
-            return _ngettext("1 year, %d day", "1 year, %d days", days) % days
+            return _format_plural(
+                _ngettext("1 year, %d day", "1 year, %d days", days), days
+            )
 
         if use_months:
             if num_months == 1:
@@ -246,15 +268,20 @@ def naturaldelta(
                 years += 1
                 return _ngettext("%d year", "%d years", years) % years
 
-            return (
-                _ngettext("1 year, %d month", "1 year, %d months", num_months)
-                % num_months
+            return _format_plural(
+                _ngettext("1 year, %d month", "1 year, %d months", num_months),
+                num_months,
             )
 
-        return _ngettext("1 year, %d day", "1 year, %d days", days) % days
+        return _format_plural(
+            _ngettext("1 year, %d day", "1 year, %d days", days), days
+        )
 
     years = round(delta.days / 365)
-    return _ngettext("%d year", "%d years", years).replace("%d", "%s") % intcomma(years)
+    return _format_plural(
+        _ngettext("%d year", "%d years", years).replace("%d", "%s"),
+        intcomma(years),
+    )
 
 
 def naturaltime(
@@ -663,10 +690,10 @@ def precisedelta(
                 if math.modf(fmt_value)[0] == 0:
                     fmt_value = int(fmt_value)
                 fmt_txt = fmt_txt.replace("%d", "%s")
-                texts.append(fmt_txt % intcomma(fmt_value))
+                texts.append(_format_plural(fmt_txt, intcomma(fmt_value)))
                 continue
 
-            texts.append(fmt_txt % fmt_value)
+            texts.append(_format_plural(fmt_txt, fmt_value))
 
         if unit == min_unit:
             break
