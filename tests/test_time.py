@@ -769,6 +769,11 @@ def test_precisedelta_custom_format(
 @pytest.mark.parametrize(
     "val, min_unit, suppress, expected",
     [
+        (3599.999, "seconds", ["minutes"], "1 hour"),
+        (86399.999, "seconds", ["minutes", "hours"], "1 day"),
+        (59.999999, "milliseconds", ["seconds"], "1 minute"),
+        (3599.99, "seconds", ["minutes"], "3599.99 seconds"),
+        (3599.999, "seconds", ["minutes", "hours", "days"], "3600 seconds"),
         (
             dt.timedelta(microseconds=1200),
             "microseconds",
