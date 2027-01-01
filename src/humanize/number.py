@@ -197,6 +197,13 @@ def intcomma(value: NumberOrString, ndigits: int | None = None) -> str:
 
     if ndigits is not None:
         result = f"{value:,.{ndigits}f}"
+    elif isinstance(value, float) and abs(value) >= 1e16:
+        from decimal import Decimal
+
+        # Expand the shortest decimal representation without exposing binary digits.
+        result = format(Decimal(str(value)), ",f")
+        if "." not in result:
+            result += ".0"
     else:
         result = f"{value:,}"
     if thousands_sep != "," or decimal_sep != ".":

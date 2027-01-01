@@ -377,3 +377,16 @@ def test_clamp(test_args: list[typing.Any], expected: str) -> None:
 )
 def test_metric(test_args: list[typing.Any], expected: str) -> None:
     assert humanize.metric(*test_args) == expected
+
+
+@pytest.mark.parametrize(
+    "value, expected",
+    [
+        (1e16, "10,000,000,000,000,000.0"),
+        (-1e16, "-10,000,000,000,000,000.0"),
+        (1e30, "1,000,000,000,000,000,000,000,000,000,000.0"),
+        (1e15, "1,000,000,000,000,000.0"),
+    ],
+)
+def test_intcomma_large_floats(value: float, expected: str) -> None:
+    assert humanize.intcomma(value) == expected
