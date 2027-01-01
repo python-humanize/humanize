@@ -304,6 +304,8 @@ def test_intword_i18n(locale: str, number: int, expected_result: str) -> None:
         ("si_LK", 42, "බයිට් 42"),
         ("bn_BD", 1, "1 বাইট"),
         ("bn_BD", 42, "42 বাইট"),
+        ("zh_CN", 1, "1 字节"),
+        ("zh_CN", 42, "42 字节"),
         ("fr_FR", 42_000, "42.0 Ko"),
         ("fr_FR", 42_000_000, "42.0 Mo"),
         ("fr_FR", 42_000_000_000, "42.0 Go"),
