@@ -168,6 +168,35 @@ def test_intcomma() -> None:
         assert humanize.intcomma(number) == "10,000,000"
 
 
+@pytest.mark.parametrize(
+    "locale, thousands, decimal, expected",
+    [
+        ("fr", " ", ",", "1 234 567,89"),
+        ("de", ".", ",", "1.234.567,89"),
+        ("tr", ".", ",", "1.234.567,89"),
+        ("it", ".", ",", "1.234.567,89"),
+        ("hu", " ", ",", "1 234 567,89"),
+    ],
+)
+def test_locale_alias_separators(
+    monkeypatch: pytest.MonkeyPatch,
+    locale: str,
+    thousands: str,
+    decimal: str,
+    expected: str,
+) -> None:
+    # Language-code aliases resolve to the regional catalogs via gettext,
+    # so they should use the regional numeric separators too.
+    monkeypatch.setitem(humanize.i18n._TRANSLATIONS, locale, gettext.NullTranslations())
+    try:
+        humanize.i18n.activate(locale)
+        assert humanize.i18n.thousands_separator() == thousands
+        assert humanize.i18n.decimal_separator() == decimal
+        assert humanize.intcomma(1_234_567.89) == expected
+    finally:
+        humanize.i18n.deactivate()
+
+
 def test_naturaldelta() -> None:
     seconds = 1234 * 365 * 24 * 60 * 60
 
