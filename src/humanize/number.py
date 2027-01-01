@@ -330,10 +330,14 @@ def apnumber(value: NumberOrString) -> str:
     import math
 
     try:
-        if not math.isfinite(float(value)):
-            return _format_not_finite(float(value))
+        number = float(value)
+        if not math.isfinite(number):
+            return _format_not_finite(number)
+    except (TypeError, ValueError, OverflowError):
+        pass
+    try:
         value = int(value)
-    except (TypeError, ValueError):
+    except (TypeError, ValueError, OverflowError):
         return str(value)
     if not 0 <= value < 10:
         return str(value)
@@ -385,6 +389,12 @@ def fractional(value: NumberOrString) -> str:
         number = float(value)
         if not math.isfinite(number):
             return _format_not_finite(number)
+    except OverflowError:
+        try:
+            integer = int(value)
+        except (TypeError, ValueError, OverflowError):
+            return str(value)
+        return str(integer)
     except (TypeError, ValueError):
         return str(value)
     from fractions import Fraction
