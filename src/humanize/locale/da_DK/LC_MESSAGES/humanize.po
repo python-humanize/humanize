@@ -111,102 +111,102 @@ msgstr ""
 #: src/humanize/number.py
 msgctxt "0 (male)"
 msgid "th"
-msgstr ":e"
+msgstr "."
 
 #: src/humanize/number.py
 msgctxt "1 (male)"
 msgid "st"
-msgstr ":e"
+msgstr "."
 
 #: src/humanize/number.py
 msgctxt "2 (male)"
 msgid "nd"
-msgstr ":t"
+msgstr "."
 
 #: src/humanize/number.py
 msgctxt "3 (male)"
 msgid "rd"
-msgstr ":e"
+msgstr "."
 
 #: src/humanize/number.py
 msgctxt "4 (male)"
 msgid "th"
-msgstr ":e"
+msgstr "."
 
 #: src/humanize/number.py
 msgctxt "5 (male)"
 msgid "th"
-msgstr ":e"
+msgstr "."
 
 #: src/humanize/number.py
 msgctxt "6 (male)"
 msgid "th"
-msgstr ":e"
+msgstr "."
 
 #: src/humanize/number.py
 msgctxt "7 (male)"
 msgid "th"
-msgstr ":e"
+msgstr "."
 
 #: src/humanize/number.py
 msgctxt "8 (male)"
 msgid "th"
-msgstr ":e"
+msgstr "."
 
 #: src/humanize/number.py
 msgctxt "9 (male)"
 msgid "th"
-msgstr ":e"
+msgstr "."
 
 #: src/humanize/number.py
 msgctxt "0 (female)"
 msgid "th"
-msgstr ":e"
+msgstr "."
 
 #: src/humanize/number.py
 msgctxt "1 (female)"
 msgid "st"
-msgstr ":e"
+msgstr "."
 
 #: src/humanize/number.py
 msgctxt "2 (female)"
 msgid "nd"
-msgstr ":t"
+msgstr "."
 
 #: src/humanize/number.py
 msgctxt "3 (female)"
 msgid "rd"
-msgstr ":e"
+msgstr "."
 
 #: src/humanize/number.py
 msgctxt "4 (female)"
 msgid "th"
-msgstr ":e"
+msgstr "."
 
 #: src/humanize/number.py
 msgctxt "5 (female)"
 msgid "th"
-msgstr ":e"
+msgstr "."
 
 #: src/humanize/number.py
 msgctxt "6 (female)"
 msgid "th"
-msgstr ":e"
+msgstr "."
 
 #: src/humanize/number.py
 msgctxt "7 (female)"
 msgid "th"
-msgstr ":e"
+msgstr "."
 
 #: src/humanize/number.py
 msgctxt "8 (female)"
 msgid "th"
-msgstr ":e"
+msgstr "."
 
 #: src/humanize/number.py
 msgctxt "9 (female)"
 msgid "th"
-msgstr ":e"
+msgstr "."
 
 #: src/humanize/number.py
 msgid "zero"
