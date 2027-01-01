@@ -45,6 +45,7 @@ size or throughput. It is localized to:
 - Spanish
 - Swedish
 - Tamil
+- Traditional Chinese (Taiwan)
 - Turkish
 - Ukrainian
 - Uzbek
