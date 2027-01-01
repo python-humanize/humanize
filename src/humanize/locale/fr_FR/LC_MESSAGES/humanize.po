@@ -255,7 +255,7 @@ msgstr "neuf"
 msgid "thousand"
 msgid_plural "thousand"
 msgstr[0] "mille"
-msgstr[1] "milles"
+msgstr[1] "mille"
 
 #: src/humanize/number.py
 msgid "million"
