@@ -184,7 +184,7 @@ def intcomma(value: NumberOrString, ndigits: int | None = None) -> str:
             value = value.replace(thousands_sep, "").replace(decimal_sep, ".")
             if not math.isfinite(float(value)):
                 return _format_not_finite(float(value))
-            if "." in value:
+            if "." in value or "e" in value.lower():
                 value = float(value)
             else:
                 value = int(value)
