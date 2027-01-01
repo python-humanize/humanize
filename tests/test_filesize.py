@@ -101,3 +101,17 @@ def test_naturalsize(test_args: list[int] | list[int | bool], expected: str) -> 
         test_args[0] = f"-{test_args[0]}"
 
     assert humanize.naturalsize(*test_args) == "-" + expected
+
+
+def test_naturalsize_integer_format_at_unit_boundary() -> None:
+    # log() rounds up just below a boundary, which used to drop the mantissa to
+    # zero and report the next unit (#566). The unit itself is a judgement call;
+    # a value just under a petabyte must not read as "0 PB" either way.
+    assert humanize.naturalsize(10**15 - 1, format="%d") == "999 TB"
+    # Guard the boundary itself, so the fix cannot move it.
+    assert humanize.naturalsize(10**15, format="%d") == "1 PB"
+
+
+def test_naturalsize_integer_format_at_binary_unit_boundary() -> None:
+    assert humanize.naturalsize(1024**5 - 1, binary=True, format="%d") == "1023 TiB"
+    assert humanize.naturalsize(1024**5, binary=True, format="%d") == "1 PiB"
