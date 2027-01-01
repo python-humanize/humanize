@@ -339,6 +339,8 @@ def test_naturalsize_i18n_binary() -> None:
         ("bn_BD", 370, "1 বছর, 5 দিন"),
         ("bn_BD", 396, "1 বছর, 1 মাস"),
         ("bn_BD", 425, "1 বছর, 2 মাস"),
+        ("vi_VN", 396, "1 năm 1 tháng"),
+        ("vi_VN", 425, "1 năm 2 tháng"),
     ],
 )
 def test_naturaldelta_one_year_i18n(
@@ -350,6 +352,30 @@ def test_naturaldelta_one_year_i18n(
         pytest.skip("Generate .mo with tox -e compile-translations")
     else:
         assert humanize.naturaldelta(dt.timedelta(days=days)) == expected_result
+    finally:
+        humanize.i18n.deactivate()
+
+
+@pytest.mark.parametrize(
+    "locale, milliseconds, expected_result",
+    [
+        ("da_DK", 1, "1 millisekund"),
+        ("da_DK", 2, "2 millisekunder"),
+        ("sv_SE", 1, "1 millisekund"),
+        ("sv_SE", 2, "2 millisekunder"),
+    ],
+)
+def test_naturaldelta_milliseconds_i18n(
+    locale: str, milliseconds: int, expected_result: str
+) -> None:
+    try:
+        humanize.i18n.activate(locale)
+    except FileNotFoundError:
+        pytest.skip("Generate .mo with tox -e compile-translations")
+    else:
+        delta = dt.timedelta(milliseconds=milliseconds)
+        result = humanize.naturaldelta(delta, minimum_unit="milliseconds")
+        assert result == expected_result
     finally:
         humanize.i18n.deactivate()
 

@@ -428,7 +428,7 @@ msgstr[1] "%d năm"
 msgid "1 year, %d month"
 msgid_plural "1 year, %d months"
 msgstr[0] "1 năm %d tháng"
-msgstr[1] "un an et %d mois"
+msgstr[1] "1 năm %d tháng"
 
 #: src/humanize/time.py
 #, python-format
