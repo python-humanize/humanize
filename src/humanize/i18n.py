@@ -18,26 +18,68 @@ _TRANSLATIONS: dict[str | None, gettext_module.NullTranslations] = {
 _CURRENT = local()
 
 
-# Mapping of locale to thousands separator
+# Mapping of locale to thousands separator, for the locales shipped in
+# ``humanize/locale`` whose CLDR ``latn`` grouping separator is not a comma.
+# Locales that group with a (narrow) no-break space use a plain space here,
+# matching the existing fr_FR/hu_HU/lv entries.
 _THOUSANDS_SEPARATOR: dict[str | None, str] = {
+    "ca_ES": ".",
+    "da_DK": ".",
     "de_DE": ".",
+    "el_GR": ".",
+    "eo": " ",
+    "es_ES": ".",
+    "eu": ".",
+    "fi_FI": " ",
     "fr_FR": " ",
-    "it_IT": ".",
-    "pt_BR": ".",
     "hu_HU": " ",
+    "id_ID": ".",
+    "it_IT": ".",
     "lv": " ",
+    "nb": " ",
+    "nl_NL": ".",
+    "pl_PL": " ",
+    "pt_BR": ".",
+    "pt_PT": " ",
+    "ru_RU": " ",
+    "sk_SK": " ",
+    "sl_SI": ".",
+    "sv_SE": " ",
     "tr_TR": ".",
+    "uk_UA": " ",
+    "uz": " ",
+    "vi_VN": ".",
 }
 
-# Mapping of locale to decimal separator
+# Mapping of locale to decimal separator, for the locales shipped in
+# ``humanize/locale`` whose CLDR ``latn`` decimal separator is not a dot.
 _DECIMAL_SEPARATOR: dict[str | None, str] = {
+    "ca_ES": ",",
+    "da_DK": ",",
     "de_DE": ",",
+    "el_GR": ",",
+    "eo": ",",
+    "es_ES": ",",
+    "eu": ",",
+    "fi_FI": ",",
     "fr_FR": ",",
-    "it_IT": ",",
-    "pt_BR": ",",
     "hu_HU": ",",
+    "id_ID": ",",
+    "it_IT": ",",
     "lv": ",",
+    "nb": ",",
+    "nl_NL": ",",
+    "pl_PL": ",",
+    "pt_BR": ",",
+    "pt_PT": ",",
+    "ru_RU": ",",
+    "sk_SK": ",",
+    "sl_SI": ",",
+    "sv_SE": ",",
     "tr_TR": ",",
+    "uk_UA": ",",
+    "uz": ",",
+    "vi_VN": ",",
 }
 
 

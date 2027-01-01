@@ -168,6 +168,53 @@ def test_intcomma() -> None:
         assert humanize.intcomma(number) == "10,000,000"
 
 
+@pytest.mark.parametrize(
+    "locale, expected",
+    [
+        # Locales grouping with a dot and using a comma decimal separator.
+        ("ca_ES", "1.234.567,89"),
+        ("da_DK", "1.234.567,89"),
+        ("el_GR", "1.234.567,89"),
+        ("es_ES", "1.234.567,89"),
+        ("eu", "1.234.567,89"),
+        ("id_ID", "1.234.567,89"),
+        ("nl_NL", "1.234.567,89"),
+        ("sl_SI", "1.234.567,89"),
+        ("vi_VN", "1.234.567,89"),
+        # Locales grouping with a space and using a comma decimal separator.
+        ("eo", "1 234 567,89"),
+        ("fi_FI", "1 234 567,89"),
+        ("nb", "1 234 567,89"),
+        ("pl_PL", "1 234 567,89"),
+        ("pt_PT", "1 234 567,89"),
+        ("ru_RU", "1 234 567,89"),
+        ("sk_SK", "1 234 567,89"),
+        ("sv_SE", "1 234 567,89"),
+        ("uk_UA", "1 234 567,89"),
+        ("uz", "1 234 567,89"),
+    ],
+)
+def test_intcomma_locale_separators(locale: str, expected: str) -> None:
+    try:
+        humanize.i18n.activate(locale)
+        assert humanize.intcomma(1_234_567.89) == expected
+        # The formatted output parses back to itself.
+        assert humanize.intcomma(expected) == expected
+        # A plain decimal string keeps its dot as a decimal point, even in
+        # locales that group with a dot: it must not become 100x too big.
+        assert humanize.intcomma("1234567.89") == expected
+        assert humanize.intcomma("1234.5") == humanize.intcomma(1234.5)
+        # "0.123" looks like a group of three, but a grouped number never
+        # starts with a lone 0, so the dot stays a decimal point.
+        assert humanize.intcomma("0.123") == humanize.intcomma(0.123)
+        # A grouped integer string still parses as grouped.
+        assert humanize.intcomma(expected.split(",")[0]) == expected.split(",")[0]
+    except FileNotFoundError:
+        pytest.skip("Generate .mo with tox -e compile-translations")
+    finally:
+        humanize.i18n.deactivate()
+
+
 def test_naturaldelta() -> None:
     seconds = 1234 * 365 * 24 * 60 * 60
 
@@ -177,7 +224,7 @@ def test_naturaldelta() -> None:
         humanize.i18n.activate("fr_FR")
         assert humanize.naturaldelta(seconds) == "1 234 ans"
         humanize.i18n.activate("es_ES")
-        assert humanize.naturaldelta(seconds) == "1,234 años"
+        assert humanize.naturaldelta(seconds) == "1.234 años"
 
     except FileNotFoundError:
         pytest.skip("Generate .mo with tox -e compile-translations")
@@ -215,13 +262,13 @@ def test_naturaldelta() -> None:
         ("si_LK", 1_000_000, "1.0 මිලියන"),
         ("si_LK", 1_200_000, "1.2 මිලියන"),
         ("si_LK", 3_500_000_000, "3.5 බිලියන"),
-        # Spanish uses dot as decimal separator
-        ("es_ES", 1_000_000, "1.0 millón"),
-        ("es_ES", 3_500_000, "3.5 millones"),
-        ("es_ES", 1_000_000_000, "1.0 mil millones"),
-        ("es_ES", 1_200_000_000, "1.2 miles de millones"),
-        ("es_ES", 1_000_000_000_000, "1.0 billón"),
-        ("es_ES", 6_700_000_000_000, "6.7 billones"),
+        # Spanish (Spain) uses comma as decimal separator
+        ("es_ES", 1_000_000, "1,0 millón"),
+        ("es_ES", 3_500_000, "3,5 millones"),
+        ("es_ES", 1_000_000_000, "1,0 mil millones"),
+        ("es_ES", 1_200_000_000, "1,2 miles de millones"),
+        ("es_ES", 1_000_000_000_000, "1,0 billón"),
+        ("es_ES", 6_700_000_000_000, "6,7 billones"),
         # Latvian uses comma as decimal separator
         ("lv", 1_000, "1,0 tūkstotis"),
         ("lv", 1_200, "1,2 tūkstoši"),
