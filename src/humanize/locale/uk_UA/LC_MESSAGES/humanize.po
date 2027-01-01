@@ -351,7 +351,7 @@ msgstr "у цей момент"
 
 #: src/humanize/time.py
 msgid "a second"
-msgstr "секунда"
+msgstr "секунду"
 
 #: src/humanize/time.py
 #, python-format
@@ -363,11 +363,11 @@ msgstr[2] "%d секунд"
 
 #: src/humanize/time.py
 msgid "a minute"
-msgstr "хвилина"
+msgstr "хвилину"
 
 #: src/humanize/time.py
 msgid "an hour"
-msgstr "година"
+msgstr "годину"
 
 #: src/humanize/time.py
 #, python-format
@@ -394,7 +394,7 @@ msgstr[2] "%d годин"
 msgid "%d day"
 msgid_plural "%d days"
 msgstr[0] "%d день"
-msgstr[1] "%d дня"
+msgstr[1] "%d дні"
 msgstr[2] "%d днів"
 
 #: src/humanize/time.py
@@ -410,7 +410,7 @@ msgstr "рік"
 msgid "%d month"
 msgid_plural "%d months"
 msgstr[0] "%d місяць"
-msgstr[1] "%d місяця"
+msgstr[1] "%d місяці"
 msgstr[2] "%d місяців"
 
 #: src/humanize/time.py
@@ -418,7 +418,7 @@ msgstr[2] "%d місяців"
 msgid "1 year, %d day"
 msgid_plural "1 year, %d days"
 msgstr[0] "1 рік, %d день"
-msgstr[1] "1 рік, %d дня"
+msgstr[1] "1 рік, %d дні"
 msgstr[2] "1 рік, %d днів"
 
 #: src/humanize/time.py
@@ -438,7 +438,7 @@ msgstr[2] "%d років"
 msgid "1 year, %d month"
 msgid_plural "1 year, %d months"
 msgstr[0] "1 рік, %d місяць"
-msgstr[1] "1 рік, %d місяця"
+msgstr[1] "1 рік, %d місяці"
 msgstr[2] "1 рік, %d місяців"
 
 #: src/humanize/time.py
@@ -449,7 +449,7 @@ msgstr "через %s"
 #: src/humanize/time.py
 #, python-format
 msgid "%s ago"
-msgstr "%s назад"
+msgstr "%s тому"
 
 #: src/humanize/time.py
 msgid "now"
