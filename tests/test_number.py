@@ -46,6 +46,8 @@ def test_ordinal(test_input: str, expected: str) -> None:
         ([10123], "10,123"),
         ([10311], "10,311"),
         ([1_000_000], "1,000,000"),
+        ([9_007_199_254_740_993, 0], "9,007,199,254,740,993"),
+        ([-9_007_199_254_740_993, 2], "-9,007,199,254,740,993.00"),
         ([1_234_567.25], "1,234,567.25"),
         (["100"], "100"),
         (["1000"], "1,000"),
@@ -88,6 +90,7 @@ def test_intcomma_large_integer(sign: int) -> None:
     value = sign * (10**400 + 123)
     expected = ("-" if sign < 0 else "") + "10" + ",000" * 132 + ",123"
     assert humanize.intcomma(value) == expected
+    assert humanize.intcomma(value, 2) == expected + ".00"
 
 
 def test_intword_powers() -> None:
