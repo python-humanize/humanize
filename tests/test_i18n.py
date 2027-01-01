@@ -132,6 +132,33 @@ def test_naturaltime_persian(seconds: int, expected: str) -> None:
         humanize.deactivate()
 
 
+@pytest.mark.parametrize(
+    "locale, expected",
+    [
+        ("de_DE", "2 Millisekunden und 5 Mikrosekunden"),
+        (
+            "el_GR",
+            "2 χιλιοστά του δευτερολέπτου και 5 εκατομμυριοστά του δευτερολέπτου",
+        ),
+        ("fi_FI", "2 millisekuntia ja 5 mikrosekuntia"),
+        ("id_ID", "2 mili detik dan 5 mikro detik"),
+        ("it_IT", "2 millisecondi e 5 microsecondi"),
+        ("nl_NL", "2 milliseconden en 5 microseconden"),
+        ("uk_UA", "2 мілісекунди й 5 мікросекунд"),
+    ],
+)
+def test_subsecond_units_are_translated(locale: str, expected: str) -> None:
+    try:
+        humanize.activate(locale)
+        delta = dt.timedelta(microseconds=2005)
+        result = humanize.precisedelta(delta, minimum_unit="microseconds")
+        assert result == expected
+    except FileNotFoundError:
+        pytest.skip("Generate .mo with tox -e compile-translations")
+    finally:
+        humanize.deactivate()
+
+
 def test_intcomma() -> None:
     number = 10_000_000
 
