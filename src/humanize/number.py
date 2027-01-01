@@ -259,10 +259,19 @@ def intword(value: NumberOrString, format: str = "%.1f") -> str:
     import math
 
     try:
-        if not math.isfinite(float(value)):
-            return _format_not_finite(float(value))
-        value = int(value)
+        float_value = float(value)
+    except OverflowError:
+        # Huge integers overflow float conversion but are finite.
+        float_value = None
     except (TypeError, ValueError):
+        return str(value)
+
+    if float_value is not None and not math.isfinite(float_value):
+        return _format_not_finite(float_value)
+
+    try:
+        value = int(value)
+    except (TypeError, ValueError, OverflowError):
         return str(value)
 
     if value < 0:
@@ -280,8 +289,15 @@ def intword(value: NumberOrString, format: str = "%.1f") -> str:
     # Consider the biggest power of 10 that is smaller than value
     ordinal -= 1
     power = powers[ordinal]
-    chopped = value / power
-    rounded_value = float(format % chopped)
+    try:
+        chopped = value / power
+        rounded_value = float(format % chopped)
+    except OverflowError:
+        # Beyond googol, float division overflows; use Decimal.
+        from decimal import Decimal
+
+        chopped = Decimal(value) / Decimal(power)
+        rounded_value = Decimal(format % chopped)
 
     if not largest_ordinal and rounded_value == powers[ordinal + 1] // power:
         # After rounding, we end up just at the next power. Compare against the
