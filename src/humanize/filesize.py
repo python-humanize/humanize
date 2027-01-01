@@ -66,6 +66,10 @@ def naturalsize(
         '30000.0 QB'
         >>> naturalsize(-4096, True)
         '-4.0 KiB'
+        >>> naturalsize(10**15 - 1, format="%d")
+        '999 TB'
+        >>> naturalsize(10**15 - 1)
+        '1.0 PB'
 
         ```
 
@@ -100,12 +104,20 @@ def naturalsize(
     from math import log
 
     exp = int(min(log(abs_bytes, base), len(suffix)))
+    scale = base**exp
+    # log() can round up to an integer just below a unit boundary.
+    # Check the threshold at the same precision as the input.
+    if abs_bytes < float(scale):
+        exp -= 1
+        scale //= base
+
     # The suffix is chosen from the unrounded byte count, but `format` rounds the
     # mantissa afterward; rounding can push it up to `base` (e.g. 999999 is
     # 999.999 kB, which formats to "1000.0 kB"). When that happens and a larger
     # suffix is available, step up one suffix so the result reads "1.0 MB".
-    if exp < len(suffix) and abs(float(format % (abs_bytes / (base**exp)))) >= base:
+    if exp < len(suffix) and abs(float(format % (abs_bytes / scale))) >= base:
         exp += 1
+        scale *= base
     space = "" if gnu else " "
-    ret: str = format % (bytes_ / (base**exp)) + space + _(suffix[exp - 1])
+    ret: str = format % (bytes_ / scale) + space + _(suffix[exp - 1])
     return ret

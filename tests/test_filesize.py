@@ -89,6 +89,14 @@ import humanize
         ([1024**2 - 1, True], "1.0 MiB"),
         ([1024**3 - 1, True], "1.0 GiB"),
         ([1024**2 - 1, False, True], "1.0M"),
+        # log() can round up one byte below a power. Only the display
+        # format should decide whether the mantissa carries to the next unit.
+        ([10**15 - 1, False, False, "%d"], "999 TB"),
+        ([1024**5 - 1, True, False, "%d"], "1023 TiB"),
+        ([1024**5 - 1, False, True, "%d"], "1023T"),
+        (["999999999999999", False, False, "%.12f"], "999.999999999999 TB"),
+        ([10**15, False, False, "%d"], "1 PB"),
+        ([10**15 - 1], "1.0 PB"),
     ],
 )
 def test_naturalsize(test_args: list[int] | list[int | bool], expected: str) -> None:
