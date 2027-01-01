@@ -343,8 +343,8 @@ def naturalday(value: dt.date | dt.datetime, format: str = "%b %d") -> str:
     except AttributeError:
         # Passed value wasn't date-ish
         return str(value)
-    except (OverflowError, ValueError):
-        # Date arguments out of range
+    except (OverflowError, TypeError, ValueError):
+        # Non-integer or out-of-range date components
         return str(value)
     delta = value - today
 
@@ -374,8 +374,8 @@ def naturaldate(value: dt.date | dt.datetime) -> str:
     except AttributeError:
         # Passed value wasn't date-ish
         return str(value)
-    except (OverflowError, ValueError):
-        # Date arguments out of range
+    except (OverflowError, TypeError, ValueError):
+        # Non-integer or out-of-range date components
         return str(value)
     delta = _abs_timedelta(value - today)
     if delta.days >= 5 * 365 / 12:
