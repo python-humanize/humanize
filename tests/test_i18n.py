@@ -425,6 +425,31 @@ class TestActivate:
         " 'locale' folder. You need to pass the path explicitly."
     )
 
+    def test_failed_activation_preserves_locale_and_allows_retry(
+        self, tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+    ) -> None:
+        for locale in ("fr_FR", "de_DE"):
+            if not (LOCALE_DIR / locale / "LC_MESSAGES" / "humanize.mo").is_file():
+                pytest.skip("Generate .mo with tox -e compile-translations")
+
+        # A cached German catalog would bypass the empty directory.
+        monkeypatch.setattr(
+            humanize.i18n, "_TRANSLATIONS", {None: gettext.NullTranslations()}
+        )
+        humanize.activate("fr_FR")
+        try:
+            with pytest.raises(FileNotFoundError):
+                humanize.activate("de_DE", path=tmp_path)
+
+            assert humanize.apnumber(1) == "un"
+            assert humanize.intcomma(1234) == "1 234"
+
+            humanize.activate("de_DE")
+            assert humanize.apnumber(1) == "eins"
+            assert humanize.intcomma(1234) == "1.234"
+        finally:
+            humanize.deactivate()
+
     def test_default_locale_path_null__spec__(
         self, monkeypatch: pytest.MonkeyPatch
     ) -> None:
