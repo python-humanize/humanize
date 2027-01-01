@@ -194,7 +194,7 @@ def naturaldelta(
             return _ngettext("%d second", "%d seconds", delta.seconds) % delta.seconds
 
         if 60 <= delta.seconds < 3600:
-            minutes = round(delta.seconds / 60)
+            minutes = round(delta.total_seconds() / 60)
             if minutes == 1:
                 return _("a minute")
 
@@ -204,7 +204,7 @@ def naturaldelta(
             return _ngettext("%d minute", "%d minutes", minutes) % minutes
 
         if 3600 <= delta.seconds:
-            hours = round(delta.seconds / 3600)
+            hours = round(delta.total_seconds() / 3600)
             if hours == 1:
                 return _("an hour")
 
