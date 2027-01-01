@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+import math
+
 import pytest
 
 import humanize
@@ -101,3 +103,20 @@ def test_naturalsize(test_args: list[int] | list[int | bool], expected: str) -> 
         test_args[0] = f"-{test_args[0]}"
 
     assert humanize.naturalsize(*test_args) == "-" + expected
+
+
+@pytest.mark.parametrize(
+    "test_args, expected",
+    [
+        ([math.nan], "NaN"),
+        ([math.inf], "+Inf"),
+        ([-math.inf], "-Inf"),
+        (["nan"], "NaN"),
+        (["-inf"], "-Inf"),
+        ([math.nan, True], "NaN"),
+        ([math.inf, False, True], "+Inf"),
+        ([-math.inf, False, False, "%d"], "-Inf"),
+    ],
+)
+def test_naturalsize_not_finite(test_args: list[float | str], expected: str) -> None:
+    assert humanize.naturalsize(*test_args) == expected
