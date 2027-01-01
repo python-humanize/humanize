@@ -758,6 +758,36 @@ def test_precisedelta_multiple_units(
         (dt.timedelta(seconds=59.5), "seconds", "%0.0f", "1 minute"),
         (dt.timedelta(minutes=59.5), "minutes", "%0.0f", "1 hour"),
         (dt.timedelta(days=364), "months", "%0.0f", "1 year"),
+        (
+            dt.timedelta(seconds=59, microseconds=999_994),
+            "milliseconds",
+            "%.2f",
+            "59 seconds and 999.99 milliseconds",
+        ),
+        (
+            dt.timedelta(seconds=59, microseconds=999_996),
+            "milliseconds",
+            "%.3f",
+            "59 seconds and 999.996 milliseconds",
+        ),
+        (
+            dt.timedelta(seconds=59, microseconds=999_996),
+            "milliseconds",
+            "%.2f",
+            "1 minute",
+        ),
+        (
+            dt.timedelta(minutes=59, seconds=59, microseconds=999_996),
+            "milliseconds",
+            "%.2f",
+            "1 hour",
+        ),
+        (
+            dt.timedelta(days=1) - dt.timedelta(microseconds=4),
+            "milliseconds",
+            "%.2f",
+            "1 day",
+        ),
     ],
 )
 def test_precisedelta_custom_format(
