@@ -511,7 +511,7 @@ def clamp(
     if value is None:
         return None
 
-    if not math.isfinite(value):
+    if not isinstance(value, int) and not math.isfinite(value):
         return _format_not_finite(value)
 
     if floor is not None and value < floor:
