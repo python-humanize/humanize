@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+from .i18n import _gettext as _
+
 TYPE_CHECKING = False
 if TYPE_CHECKING:
     from collections.abc import Iterable
@@ -35,6 +37,6 @@ def natural_list(items: Iterable[Any]) -> str:
     if len(item_list) == 1:
         return item_list[0]
     elif len(item_list) == 2:
-        return f"{item_list[0]} and {item_list[1]}"
+        return _("%s and %s") % (item_list[0], item_list[1])
     else:
-        return ", ".join(item_list[:-1]) + f" and {item_list[-1]}"
+        return _("%s and %s") % (", ".join(item_list[:-1]), item_list[-1])
