@@ -53,6 +53,14 @@ def _get_default_locale_path() -> pathlib.Path | None:
 
 
 def get_translation() -> gettext_module.NullTranslations:
+    """Return the translation for the currently active locale.
+
+    The active locale is thread-local (set by :func:`activate` and
+    cleared by :func:`deactivate`), so each thread can use a
+    different locale. If no locale has been activated in the
+    current thread, a ``gettext.NullTranslations`` is returned,
+    which leaves messages untranslated.
+    """
     return _TRANSLATIONS.get(getattr(_CURRENT, "locale", None), _TRANSLATIONS[None])
 
 
