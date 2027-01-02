@@ -190,6 +190,9 @@ def test_naturaldelta() -> None:
 @pytest.mark.parametrize(
     "locale, number, expected_result",
     [
+        ("ko_KR", 10**6, "1.0 백만"),
+        ("ko_KR", 2 * 10**9, "2.0 십억"),
+        ("ko_KR", 10**33, "1.0 십구"),
         # Quadrillion is 10**15, or a thousand times a trillion.
         ("zh_CN", 10**12, "1.0 兆"),
         ("zh_CN", 10**15 - 1, "1.0 千万亿"),
@@ -293,6 +296,8 @@ def test_intword_i18n(locale: str, number: int, expected_result: str) -> None:
 @pytest.mark.parametrize(
     "locale, value, expected_result",
     [
+        ("ko_KR", 1, "1바이트"),
+        ("ko_KR", 42, "42바이트"),
         ("fr_FR", 1, "1 octet"),
         ("fr_FR", 42, "42 octets"),
         ("fa_IR", 0, "0 بایت"),
@@ -387,6 +392,8 @@ def test_langauge_codes(locale: str, expected_result: str) -> None:
         ("es_ES", 5, "female", "5ª"),
         ("it_IT", 3, "male", "3º"),
         ("it_IT", 8, "female", "8ª"),
+        ("ko_KR", 3, "male", "3번째"),
+        ("ko_KR", 11, "female", "11번째"),
     ],
 )
 def test_ordinal_genders(
