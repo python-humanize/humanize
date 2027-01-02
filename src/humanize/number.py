@@ -587,7 +587,7 @@ def metric(value: float, unit: str = "", precision: int = 3) -> str:
     exponent = math.floor(math.log10(abs(value))) if value != 0 else 0
 
     if exponent >= 33 or exponent < -30:
-        return scientific(value, precision - 1) + unit
+        return scientific(value, max(precision - 1, 0)) + unit
 
     old_bucket = exponent // 3 * 3
     value /= 10**old_bucket
