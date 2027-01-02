@@ -568,6 +568,19 @@ def test_naturaltime_timezone_when(test_input: dt.datetime, expected: str) -> No
     assert humanize.naturaltime(test_input, when=NOW_UTC) == expected
 
 
+def test_naturaltime_aware_microsecond_precision() -> None:
+    when = dt.datetime(2300, 6, 1, 12, tzinfo=dt.UTC)
+    later = when + dt.timedelta(microseconds=1)
+    assert (
+        humanize.naturaltime(later, when=when, minimum_unit="microseconds")
+        == "1 microsecond from now"
+    )
+    assert (
+        humanize.naturaltime(when, when=later, minimum_unit="microseconds")
+        == "1 microsecond ago"
+    )
+
+
 @pytest.mark.parametrize(
     "val, min_unit, expected",
     [

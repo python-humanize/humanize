@@ -318,7 +318,10 @@ def _convert_aware_datetime(
     import datetime as dt
 
     if isinstance(value, dt.datetime) and value.tzinfo is not None:
-        value = dt.datetime.fromtimestamp(value.timestamp())
+        # A float timestamp can lose microseconds far from the epoch.
+        utc = value.astimezone(dt.UTC)
+        seconds = utc.replace(microsecond=0).timestamp()
+        value = dt.datetime.fromtimestamp(seconds).replace(microsecond=utc.microsecond)
     return value
 
 
