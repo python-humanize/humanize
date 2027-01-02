@@ -88,6 +88,14 @@ def _date_and_delta(
             date = now - delta
         except (ValueError, TypeError):
             return None, value
+        except OverflowError:
+            # Non-finite floats (inf/-inf) are returned unchanged, like NaN and
+            # like `naturaldelta`. A too-large *finite* value is still raised.
+            import math
+
+            if not math.isfinite(value):
+                return None, value
+            raise
     return date, _abs_timedelta(delta)
 
 
@@ -283,7 +291,23 @@ def naturaltime(
             interpreted.  Defaults to the current time in the local timezone.
 
     Returns:
-        str: A natural representation of the input in a resolution that makes sense.
+        str (str or `value`): A natural representation of the input in a
+            resolution that makes sense, unless `value` is a number that is not
+            finite ('inf', '-inf' or 'nan'). In that case, `str(value)` is
+            returned.
+
+    Raises:
+        OverflowError: If `value` is a finite number too large to convert to
+            datetime.timedelta.
+
+    Examples:
+        A non-finite number is returned as a string:
+
+        ```pycon
+        >>> naturaltime(float("inf"))
+        'inf'
+
+        ```
     """
     import datetime as dt
 
@@ -542,6 +566,16 @@ def precisedelta(
     >>> delta = dt.timedelta(seconds=0.1)
     >>> precisedelta(delta, minimum_unit="minutes")
     '0 minutes'
+
+    ```
+
+    A number that is not finite ('inf', '-inf' or 'nan') is returned as
+    `str(value)`, while a finite number too large to convert to
+    datetime.timedelta raises `OverflowError`:
+
+    ```pycon
+    >>> precisedelta(float("inf"))
+    'inf'
 
     ```
     """

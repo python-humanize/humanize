@@ -156,10 +156,71 @@ def test_naturaldelta_non_finite(value: float, expected: str) -> None:
     assert humanize.naturaldelta(value) == expected
 
 
+@pytest.mark.parametrize(
+    "value, expected",
+    [
+        (float("nan"), "nan"),
+        (float("inf"), "inf"),
+        (float("-inf"), "-inf"),
+    ],
+)
+def test_naturaltime_non_finite(value: float, expected: str) -> None:
+    """Non-finite floats are returned unchanged instead of raising."""
+    assert humanize.naturaltime(value) == expected
+
+
+@pytest.mark.parametrize(
+    "value, expected",
+    [
+        (float("nan"), "nan"),
+        (float("inf"), "inf"),
+        (float("-inf"), "-inf"),
+    ],
+)
+def test_precisedelta_non_finite(value: float, expected: str) -> None:
+    """Non-finite floats are returned unchanged instead of raising."""
+    assert humanize.precisedelta(value) == expected
+
+
 def test_naturaldelta_too_large_value_raises() -> None:
     """A too-large *finite* value still raises OverflowError (unlike inf)."""
     with pytest.raises(OverflowError):
         humanize.naturaldelta(1e30)
+
+
+def test_naturaltime_too_large_value_raises() -> None:
+    """A too-large *finite* value still raises OverflowError (unlike inf)."""
+    with pytest.raises(OverflowError):
+        humanize.naturaltime(1e30)
+
+
+def test_precisedelta_too_large_value_raises() -> None:
+    """A too-large *finite* value still raises OverflowError (unlike inf)."""
+    with pytest.raises(OverflowError):
+        humanize.precisedelta(1e30)
+
+
+@pytest.mark.parametrize(
+    "kwargs",
+    [
+        {"future": True},
+        {"when": dt.datetime(2020, 6, 15, 12, 0, 0)},
+        {"minimum_unit": "milliseconds"},
+    ],
+)
+def test_naturaltime_non_finite_with_args(kwargs: dict[str, typing.Any]) -> None:
+    """Other arguments don't change the result for infinity."""
+    assert humanize.naturaltime(float("inf"), **kwargs) == "inf"
+
+
+def test_precisedelta_non_finite_with_args() -> None:
+    """Other arguments don't change the result for infinity."""
+    assert (
+        humanize.precisedelta(
+            float("inf"), minimum_unit="minutes", suppress=["days"], format="%0.4f"
+        )
+        == "inf"
+    )
 
 
 @freeze_time(FROZEN_DATE)
